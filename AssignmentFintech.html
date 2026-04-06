@@ -1,0 +1,1195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prompt & Plate | AI Culinary Blind Box</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Deep dark mode palette */
+            --bg-base: #09090b;
+            --bg-surface: #121214;
+            --bg-surface-elevated: #18181b;
+            
+            /* Neon Accents */
+            --accent-orange: #ff5722;
+            --accent-orange-glow: rgba(255, 87, 34, 0.5);
+            --accent-lime: #ccff00;
+            
+            /* Text */
+            --text-primary: #ffffff;
+            --text-secondary: #a1a1aa;
+            
+            /* Borders */
+            --border-subtle: rgba(255, 255, 255, 0.08);
+            
+            /* Fonts */
+            --font-display: 'Space Grotesk', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            min-height: 100vh;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(255,87,34,0.12), transparent 18%), radial-gradient(circle at bottom right, rgba(204,255,0,0.08), transparent 22%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* Background Ambient Glow */
+        .ambient-glow {
+            position: fixed;
+            top: 20%;
+            right: -10%;
+            width: 50vw;
+            height: 50vw;
+            background: radial-gradient(circle, var(--accent-orange-glow) 0%, transparent 70%);
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.4;
+            pointer-events: none;
+        }
+
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(18, 18, 20, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-subtle);
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        .logo::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent-orange);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--accent-orange);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            cursor: pointer;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active {
+            position: relative;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--accent-orange);
+            border-radius: 2px;
+        }
+
+        .countdown-container {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: rgba(255,255,255,0.05);
+            padding: 0.55rem 1rem;
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.08);
+            font-size: 0.875rem;
+            z-index: 101;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+        }
+
+        .countdown-label { color: var(--text-secondary); font-weight: 500; }
+        .timer {
+            font-family: var(--font-display);
+            font-weight: 700;
+            color: var(--accent-lime);
+            letter-spacing: 1px;
+            text-shadow: 0 0 8px rgba(204, 255, 0, 0.4);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 101;
+        }
+
+        /* Main Container & SPA Pages */
+        main {
+            flex: 1;
+            padding: 8.5rem 5% 4rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at top left, rgba(255,87,34,0.12), transparent 18%), radial-gradient(circle at bottom right, rgba(204,255,0,0.08), transparent 22%);
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        .page {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- PAGE 1: HOME (DROP) --- */
+        .home-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        @media (min-width: 900px) {
+            .home-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-display);
+            font-size: clamp(3rem, 8vw, 4.5rem);
+            line-height: 1.1;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #fff, var(--text-secondary));
+            background-clip: text;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: block;
+        }
+
+        .highlight-orange {
+            color: var(--accent-orange);
+            text-shadow: 0 0 20px var(--accent-orange-glow);
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            max-width: 400px;
+            margin-bottom: 2rem;
+        }
+
+        .product-card {
+            background: rgba(18, 18, 20, 0.85);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            padding: 2.5rem;
+            position: relative;
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-orange), #ff9800);
+        }
+
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
+        .card-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+        .badge {
+            background: rgba(255, 87, 34, 0.1);
+            color: var(--accent-orange);
+            padding: 0.25rem 0.75rem;
+            border-radius: 100px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 87, 34, 0.2);
+        }
+
+        .price { font-family: var(--font-display); font-size: 3.75rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: baseline; gap: 0.5rem; letter-spacing: -0.045em; color: var(--text-primary); text-shadow: 0 0 16px rgba(255, 255, 255, 0.08); }
+        .currency { font-size: 1.15rem; color: var(--text-secondary); font-weight: 600; letter-spacing: 0.08em; margin-top: 0.3rem; }
+
+        .contents-title { font-size: 0.875rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; font-weight: 600; }
+        .contents-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+        .content-item {
+            background: var(--bg-surface-elevated);
+            padding: 1rem;
+            border-radius: 12px;
+            border: 1px solid var(--border-subtle);
+            font-size: 0.875rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            transition: transform 0.2s ease;
+        }
+        .content-item:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.15); }
+        .item-icon { font-size: 1.25rem; line-height: 1; }
+        .item-text { color: #f8fafc; font-weight: 500; line-height: 1.4; }
+
+        .scarcity-container { margin-bottom: 2rem; background: rgba(204, 255, 0, 0.03); border: 1px solid rgba(204, 255, 0, 0.1); padding: 1rem; border-radius: 12px; }
+        .scarcity-header { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.875rem; font-weight: 600; }
+        .scarcity-text { color: var(--accent-lime); animation: pulse 2s infinite; }
+        .scarcity-numbers { color: var(--text-secondary); }
+        .progress-bar { width: 100%; height: 6px; background: var(--bg-base); border-radius: 100px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 60%; background: var(--accent-lime); border-radius: 100px; box-shadow: 0 0 10px rgba(204, 255, 0, 0.5); }
+
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+
+        .cta-btn {
+            width: 100%; padding: 1.25rem; background: var(--accent-orange); color: white; border: none; border-radius: 12px;
+            font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.4); position: relative; overflow: hidden;
+        }
+        .cta-btn::after {
+            content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
+            background: linear-gradient(transparent, rgba(255,255,255,0.2), transparent); transform: rotate(45deg); transition: 0.5s; opacity: 0;
+        }
+        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(255, 87, 34, 0.6); background: #ff6e40; }
+        .cta-btn:hover::after { opacity: 1; left: 100%; }
+
+        /* --- PAGE 2: HOW IT WORKS --- */
+        .page-header { text-align: center; margin-bottom: 4rem; }
+        .page-header h2 { font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem; }
+        .page-header p { color: var(--text-secondary); max-width: 500px; margin: 0 auto; line-height: 1.6; }
+        
+        .how-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
+        .how-step-card {
+            background: rgba(18, 18, 20, 0.85);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            padding: 2rem;
+            backdrop-filter: blur(18px);
+            box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .how-step-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(204,255,0,0.35);
+        }
+        .how-step-number { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--accent-lime); margin-bottom: 1rem; }
+        .how-step-title { color: #f8fafc; font-size: 1.4rem; margin-bottom: 0.85rem; }
+        .how-step-copy { color: var(--text-secondary); line-height: 1.8; }
+
+        .faq-list { max-width: 700px; margin: 0 auto; display: grid; gap: 1rem; }
+        .faq-details {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: border-color 0.3s ease, background 0.3s ease;
+        }
+        .faq-details[open] {
+            border-color: var(--accent-orange);
+            background: rgba(255,87,34,0.08);
+        }
+        .faq-summary {
+            list-style: none;
+            padding: 1.4rem 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: #f8fafc;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+        .faq-summary::marker { display: none; }
+        .faq-summary::after {
+            content: '▸';
+            transition: transform 0.3s ease;
+            color: var(--accent-orange);
+        }
+        .faq-details[open] .faq-summary::after { transform: rotate(90deg); }
+        .faq-content {
+            padding: 0 1.5rem 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.75;
+            font-size: 0.96rem;
+        }
+
+        .about-lead { color: #f8fafc; line-height: 1.9; max-width: 760px; margin: 0 auto; font-size: 1.05rem; }
+
+        .credits-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-top: 1.75rem;
+        }
+        .credits-grid div {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        .credits-grid .credits-label { color: var(--text-secondary); font-size: 0.9rem; }
+        .credits-grid .credits-value { color: var(--text-primary); font-weight: 600; }
+
+        @media (min-width: 640px) {
+            .credits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+
+        @media (min-width: 900px) {
+            .how-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        
+        @media (max-width: 600px) {
+            .faq-summary { font-size: 0.95rem; }
+            .how-step-card { padding: 1.5rem; }
+        }
+
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
+        .step-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2rem; text-align: center; transition: transform 0.3s; }
+        .step-card:hover { transform: translateY(-5px); border-color: var(--accent-orange); }
+        .step-number { font-family: var(--font-display); font-size: 4rem; font-weight: 700; color: var(--bg-surface-elevated); -webkit-text-stroke: 1px var(--accent-orange); margin-bottom: 1rem; line-height: 1; }
+        .step-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
+        .step-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+
+        /* --- PAGE 3: ARCHIVE --- */
+        .archive-empty {
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--bg-surface);
+            border: 1px dashed var(--border-subtle);
+            border-radius: 24px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .archive-empty .empty-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.5;
+        }
+        .archive-empty h3 {
+            font-family: var(--font-display);
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+        }
+        .archive-empty p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* --- PAGE 4: ABOUT US --- */
+        .about-container { max-width: 800px; margin: 0 auto; }
+        .about-image { width: 100%; height: 300px; background: linear-gradient(45deg, var(--bg-surface-elevated), var(--bg-surface)); border-radius: 24px; margin-bottom: 3rem; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); color: var(--text-secondary); font-size: 1.5rem; }
+        .about-text p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.1rem; }
+        .about-text strong { color: var(--text-primary); }
+        
+        .credits-box {
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+        .credits-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 4px; height: 100%;
+            background: var(--accent-lime);
+        }
+        .credits-box h4 {
+            font-family: var(--font-display);
+            font-size: 1.25rem;
+            color: var(--accent-lime);
+            margin-bottom: 1.25rem;
+            letter-spacing: 0.5px;
+        }
+        .credits-row {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .credits-row div {
+            display: flex;
+            flex-direction: column;
+        }
+        @media (min-width: 600px) {
+            .credits-row div {
+                flex-direction: row;
+                align-items: baseline;
+                gap: 0.5rem;
+            }
+        }
+        .credits-label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            min-width: 120px;
+        }
+        .credits-value {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .mission-box { background: rgba(255, 87, 34, 0.05); border-left: 4px solid var(--accent-orange); padding: 2rem; border-radius: 0 16px 16px 0; margin-top: 3rem; }
+        .mission-box h3 { font-family: var(--font-display); margin-bottom: 1rem; color: var(--accent-orange); }
+
+        /* --- PAGE 5: FAQ --- */
+        .faq-container { max-width: 700px; margin: 0 auto; }
+        .faq-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; margin-bottom: 1rem; overflow: hidden; }
+        .faq-question { padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; transition: background 0.2s; }
+        .faq-question:hover { background: var(--bg-surface-elevated); }
+        .faq-icon { transition: transform 0.3s; color: var(--accent-orange); }
+        .faq-item.active .faq-icon { transform: rotate(45deg); }
+        .faq-answer { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text-secondary); line-height: 1.6; }
+        .faq-item.active .faq-answer { padding: 0 1.5rem 1.5rem; max-height: 200px; }
+
+        /* --- PAGE 6: TERMS & POLICY --- */
+        .terms-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
+        .terms-block { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2.5rem; }
+        .terms-block h3 { font-family: var(--font-display); font-size: 1.75rem; color: var(--accent-orange); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; }
+        .terms-block h4 { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.75rem; margin-top: 1.5rem; }
+        .terms-block p { color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem; }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--bg-surface);
+            border-top: 1px solid var(--border-subtle);
+            padding: 4rem 5% 2rem;
+            margin-top: auto;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(220px, 1fr));
+            column-gap: 3.5rem;
+            row-gap: 2rem;
+            align-items: start;
+        }
+        .footer-brand,
+        .footer-links,
+        .footer-contact {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .footer-brand p {
+            color: var(--text-secondary);
+            margin-top: 1rem;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            max-width: 360px;
+        }
+        .footer-links h4,
+        .footer-contact h4 {
+            font-family: var(--font-display);
+            color: var(--text-primary);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        .footer-links {
+            max-width: 280px;
+        }
+        .footer-links .footer-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.2s, transform 0.2s;
+            font-size: 0.95rem;
+            display: inline-block;
+        }
+        .footer-links .footer-link:hover {
+            color: var(--accent-orange);
+            transform: translateX(2px);
+        }
+        .footer-contact p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-subtle);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+        .version-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.65rem;
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 999px;
+            background: rgba(255,255,255,0.04);
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            letter-spacing: 0.05em;
+        }
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .footer-brand,
+            .footer-links,
+            .footer-contact {
+                width: 100%;
+            }
+        }
+
+        /* --- MODAL --- */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1rem;
+        }
+        .modal-overlay.active { opacity: 1; pointer-events: all; }
+        .modal-content {
+            background: rgba(18, 18, 20, 0.95);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 28px;
+            padding: 2.5rem;
+            width: 100%; max-width: 420px; position: relative; transform: translateY(24px); transition: transform 0.3s ease;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            backdrop-filter: blur(20px);
+        }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-btn {
+            position: absolute; top: 1.25rem; right: 1.25rem; background: var(--bg-surface-elevated); border: none;
+            color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; width: 32px; height: 32px;
+            display: flex; align-items: center; justify-content: center; border-radius: 50%;
+        }
+        .close-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.1); }
+        .modal-title { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .modal-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.5; }
+        
+        .qr-placeholder {
+            width: 220px; height: 220px; margin: 0 auto 1.75rem; background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; gap: 1rem; position: relative; backdrop-filter: blur(10px);
+        }
+        .qr-placeholder::before {
+            content: ''; position: absolute; inset: -2px; border-radius: 24px;
+            background: linear-gradient(135deg, rgba(255,87,34,0.8), rgba(204,255,0,0.7));
+            opacity: 0.35;
+            filter: blur(6px);
+        }
+        .qr-icon { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.06); border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; position: relative; z-index: 1; }
+        .qr-dot { background: var(--text-secondary); border-radius: 6px; }
+        .qr-dot:nth-child(4) { background: var(--accent-orange); }
+        .qr-text { font-family: var(--font-display); font-weight: 700; color: var(--text-secondary); letter-spacing: 2px; position: relative; z-index: 1; }
+
+        .modal-terms { text-align: left; margin-bottom: 1.5rem; }
+        .modal-terms-title { font-weight: 700; color: var(--accent-lime); margin-bottom: 0.75rem; }
+        .modal-terms p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.75rem; }
+        .modal-terms-scroll {
+            max-height: 140px; overflow-y: auto; padding-right: 0.5rem; border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px; background: rgba(255,255,255,0.03); padding: 1rem;
+        }
+        .modal-terms-scroll p { margin-bottom: 1rem; }
+        .modal-terms-scroll::-webkit-scrollbar { width: 8px; }
+        .modal-terms-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+
+        .form-field { text-align: left; margin-bottom: 1rem; }
+        .form-field label { display: block; margin-bottom: 0.5rem; color: #f8fafc; font-weight: 600; font-size: 0.95rem; }
+        .form-field input {
+            width: 100%; padding: 0.95rem 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04); color: #f8fafc; font-size: 0.95rem;
+            outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .form-field input:focus {
+            border-color: rgba(204,255,0,0.8);
+            box-shadow: 0 0 0 4px rgba(204,255,0,0.12);
+        }
+
+        .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; text-align: left; }
+        .consent-row input { margin-top: 0.15rem; width: 18px; height: 18px; accent-color: var(--accent-orange); }
+        .consent-row label { color: #f8fafc; font-size: 0.95rem; line-height: 1.5; }
+
+        .submit-btn {
+            width: 100%; padding: 1rem; border: none; border-radius: 16px; background: var(--accent-orange);
+            color: white; font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease;
+            box-shadow: 0 0 20px rgba(255, 87, 34, 0.3);
+        }
+        .submit-btn:disabled {
+            background: rgba(255, 87, 34, 0.25); cursor: not-allowed; box-shadow: none;
+        }
+        .submit-btn.loading { filter: brightness(1.05); }
+
+        .verification-message { margin-top: 0.85rem; min-height: 1.25rem; color: #f8fafc; font-size: 0.95rem; }
+
+        .telegram-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; padding: 1rem;
+            background: linear-gradient(135deg, #2AABEE, #1E90C8);
+            color: white; text-decoration: none; border-radius: 16px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .telegram-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(34, 158, 217, 0.25); }
+        /* Mobile Adjustments */
+        @media (max-width: 900px) {
+            .mobile-menu-btn { display: block; }
+            .nav-links {
+                position: fixed; top: 0; left: 0; width: 100%; height: 100vh; background: var(--bg-base);
+                flex-direction: column; justify-content: center; gap: 2.5rem; transform: translateY(-100%);
+                transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1); z-index: 100;
+            }
+            .nav-links.open { transform: translateY(0); }
+            .nav-link { font-size: 1.5rem; font-family: var(--font-display); }
+            .countdown-container { display: none; }
+            .contents-grid { grid-template-columns: 1fr; }
+            .product-card { padding: 1.5rem; }
+            .price { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-glow"></div>
+
+    <header>
+        <div class="logo" onclick="navigate('home')">Prompt & Plate</div>
+        
+        <nav class="nav-links" id="navLinks">
+            <a class="nav-link active" data-target="home">Drop</a>
+            <a class="nav-link" data-target="how-it-works">How It Works</a>
+            <a class="nav-link" data-target="archive">Archive</a>
+            <a class="nav-link" data-target="about">About Us</a>
+            <a class="nav-link" data-target="faq">FAQ</a>
+            <a class="nav-link" data-target="terms">Terms</a>
+        </nav>
+
+        <div class="countdown-container">
+            <span class="countdown-label">Next Drop in:</span>
+            <span class="timer" id="timer">00:00:00</span>
+        </div>
+
+        <button class="mobile-menu-btn" id="mobileMenuBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+    </header>
+
+    <main id="app">
+        <!-- PAGE 1: HOME (DROP) -->
+        <section id="home" class="page active">
+            <div class="home-grid">
+                <div class="hero-content">
+                    <h1>The <span class="highlight-orange">AI Chef's</span><br><span class="highlight">Blind Box.</span></h1>
+                    <p>Skip the usual canteen food. Get pre-portioned fresh ingredients and a unique, AI-generated recipe scroll to craft your own meal at home.</p>
+                </div>
+
+                <div class="product-card">
+                    <div class="card-header">
+                        <div class="card-title">DIY Blind Box</div>
+                        <div class="badge">Edition #01</div>
+                    </div>
+                    
+                    <div class="price">
+                        10,000 <span class="currency">KHR</span>
+                    </div>
+
+                    <div class="contents-title">Inside the Box</div>
+                    <div class="contents-grid">
+                        <div class="content-item">
+                            <span class="item-icon">🌾</span>
+                            <span class="item-text">Premium Base Grains & Carbs</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="item-icon">🥩</span>
+                            <span class="item-text">Chef-Prepped Artisanal Proteins</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="item-icon">🥬</span>
+                            <span class="item-text">Farm-Fresh Seasonal Veggies</span>
+                        </div>
+                        <div class="content-item">
+                            <span class="item-icon">📜</span>
+                            <span class="item-text">Secret AI Recipe Scroll</span>
+                        </div>
+                    </div>
+
+                    <div class="scarcity-container">
+                        <div class="scarcity-header">
+                            <span class="scarcity-text">Only 8 boxes remaining!</span>
+                            <span class="scarcity-numbers">8 / 20 Remaining</span>
+                        </div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" style="width: 40%;"></div>
+                        </div>
+                    </div>
+
+                    <button class="cta-btn" id="openModalBtn">Secure Your Blind Box</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 2: HOW IT WORKS -->
+        <section id="how-it-works" class="page">
+            <div class="page-header">
+                <h2>How It Works</h2>
+                <p>Prompt & Plate blends limited-batch drops, AI-powered unlocks, and intuitive DIY meal assembly into a premium campus experience.</p>
+            </div>
+            <div class="how-grid">
+                <article class="how-step-card">
+                    <div class="how-step-number">01</div>
+                    <h3 class="how-step-title">The Drop</h3>
+                    <p class="how-step-copy">Secure your limited batch Blind Box before the countdown hits zero. Every release is a campus-only drop with only a small number of boxes available.</p>
+                </article>
+                <article class="how-step-card">
+                    <div class="how-step-number">02</div>
+                    <h3 class="how-step-title">The Unlock</h3>
+                    <p class="how-step-copy">Open your box and scan the hidden QR code to reveal the secret AI-optimized instruction scroll that makes your meal assembly effortless.</p>
+                </article>
+                <article class="how-step-card">
+                    <div class="how-step-number">03</div>
+                    <h3 class="how-step-title">The Roll</h3>
+                    <p class="how-step-copy">Follow the dynamic steps, assemble your custom meal kit, and enjoy a fresh, chef-inspired dish that feels like a premium food drop.</p>
+                </article>
+            </div>
+        </section>
+
+        <!-- PAGE 3: ARCHIVE -->
+        <section id="archive" class="page">
+            <div class="page-header">
+                <h2>Past Drops</h2>
+                <p>Batch history for the community is coming soon once this limited release completes.</p>
+            </div>
+            
+            <div class="archive-empty">
+                <div class="empty-icon">🗄️</div>
+                <h3>Batch #001 is currently active.</h3>
+                <p>Once completed, past drops and student-created recipe scrolls will be archived here for the community.</p>
+            </div>
+        </section>
+
+        <!-- PAGE 4: ABOUT US -->
+        <section id="about" class="page">
+            <div class="page-header">
+                <h2>About Us</h2>
+            </div>
+            <div class="about-container">
+                <div class="about-image">
+                    [ Visionary Campus Dining Experience ]
+                </div>
+                <div class="about-text">
+                    <p class="about-lead">Prompt & Plate is a student-led fintech product built to modernize campus dining by combining AI-driven curation, limited-batch product drops, and immersive DIY meal experiences. Our mission is to turn everyday food into a curated, digital-first campus lifestyle offering.</p>
+
+                    <div class="mission-box">
+                        <h3>Our Mission</h3>
+                        <p>To revolutionize campus dining by blending algorithmic curation with interactive culinary experiences, proving that premium, limited-batch food drops can be both accessible and highly engaging for modern students.</p>
+                    </div>
+
+                    <div class="credits-box credits-grid">
+                        <div>
+                            <span class="credits-label">Institution:</span>
+                            <span class="credits-value">National University of Management (NUM)</span>
+                        </div>
+                        <div>
+                            <span class="credits-label">Faculty:</span>
+                            <span class="credits-value">Faculty of Digital Economy</span>
+                        </div>
+                        <div>
+                            <span class="credits-label">Course:</span>
+                            <span class="credits-value">Introduction to Financial Technology</span>
+                        </div>
+                        <div>
+                            <span class="credits-label">Supervising Professor:</span>
+                            <span class="credits-value">Dr. Cheav Kirirom</span>
+                        </div>
+                        <div>
+                            <span class="credits-label">Project Team:</span>
+                            <span class="credits-value">Kimheng Houn, Yada Navuth, Molika Chhorn</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE 5: FAQ -->
+        <section id="faq" class="page">
+            <div class="page-header">
+                <h2>FAQ</h2>
+                <p>Frequently asked questions about product flow, pickup, and compliance.</p>
+            </div>
+            <div class="faq-list">
+                <details class="faq-details">
+                    <summary class="faq-summary">What if I miss the pickup window?</summary>
+                    <div class="faq-content">For this prototype, all orders must be collected within the designated campus pickup window to maintain food safety and inventory integrity. Items not collected on time are forfeited without a refund.</div>
+                </details>
+                <details class="faq-details">
+                    <summary class="faq-summary">Do I need prior rolling or cooking experience?</summary>
+                    <div class="faq-content">No prior experience is required. The AI-generated recipe scroll is designed to guide beginners through every step with clear, dorm-friendly instructions.</div>
+                </details>
+                <details class="faq-details">
+                    <summary class="faq-summary">How do I verify my payment?</summary>
+                    <div class="faq-content">Complete the KHQR payment displayed in the checkout popup, then submit your transaction reference via the in-modal form. Our team will use that information to verify your slot.</div>
+                </details>
+                <details class="faq-details">
+                    <summary class="faq-summary">Is this project legally compliant with Cambodian e-commerce laws?</summary>
+                    <div class="faq-content">Yes. This prototype follows guidance from the 2019 Law on E-commerce and Cambodian consumer protection regulations related to digital payments, product transparency, and transaction disclosure.</div>
+                </details>
+            </div>
+        </section>
+
+        <!-- PAGE 6: TERMS & POLICY -->
+        <section id="terms" class="page">
+            <div class="page-header">
+                <h2>Terms & Policy</h2>
+                <p>The fine print. Please read before securing your drop.</p>
+            </div>
+            <div class="terms-container">
+                <div class="terms-block">
+                    <h3>Terms & Conditions</h3>
+                    
+                    <h4>1. The "Blind Box" Drop Model</h4>
+                    <p>This is a limited-run DIY food experiment. Each batch contains exactly 20 boxes. Orders are locked in on a first-paid, first-served basis.</p>
+                    
+                    <h4>2. Payment & Verification</h4>
+                    <p>All payments must be made via KHQR to the specified account. Your order is not confirmed until you send the payment screenshot to our official Telegram channel. Unverified orders will be canceled after 2 hours to free up the slot for other students.</p>
+                    
+                    <h4>3. The DIY Liability Disclaimer</h4>
+                    <p>We provide the pre-portioned, fresh ingredients and the AI-optimized instruction guide. You are the chef! We are not responsible for the structural integrity, aesthetic outcome, or rolling skill of your final kimbap. Enjoy the process! Contains seaweed, sesame, egg, and fresh vegetables. Consume immediately after preparation.</p>
+                </div>
+
+                <div class="terms-block">
+                    <h3>Refund Policy</h3>
+                    
+                    <h4>Cancellation Window</h4>
+                    <p>Full refunds are available if requested at least 24 hours before the scheduled pickup time. After this window, ingredients have already been purchased and prepped.</p>
+                    
+                    <h4>The "Fail-Safe" Clause</h4>
+                    <p>If we do not hit our minimum order threshold of 10 boxes, the batch will be canceled, and 100% of your money will be sent back to your Bakong ID.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <div class="logo" onclick="navigate('home')">Prompt & Plate</div>
+                <p>Hacking campus food with AI and fresh ingredients. A student-led FinTech initiative.</p>
+            </div>
+            
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <span class="footer-link" onclick="navigate('home')">Drop</span>
+                <span class="footer-link" onclick="navigate('how-it-works')">How It Works</span>
+                <span class="footer-link" onclick="navigate('archive')">Archive</span>
+                <span class="footer-link" onclick="navigate('about')">About Us</span>
+                <span class="footer-link" onclick="navigate('faq')">FAQ</span>
+                <span class="footer-link" onclick="navigate('terms')">Terms & Policy</span>
+            </div>
+            <div class="footer-contact">
+                <h4>Contact Us</h4>
+                <p><span>📍</span> National University of Management (NUM), Phnom Penh</p>
+                <p><span>📧</span> hello@promptandplate.com</p>
+                <p><span>📞</span> +855 12 345 678</p>
+                <p><span>✈️</span> Telegram: @PromptAndPlate</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Prompt & Plate. All rights reserved.
+                <span class="version-badge">v1.0.1</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal (Global) -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-content">
+            <button class="close-btn" id="closeModalBtn">&times;</button>
+            <h2 class="modal-title">Complete Drop</h2>
+            <p class="modal-desc">Scan to pay 10,000 KHR, then send your screenshot to our Telegram to confirm your box.</p>
+            
+            <div class="qr-placeholder">
+                <div class="qr-icon">
+                    <div class="qr-dot"></div><div class="qr-dot"></div>
+                    <div class="qr-dot"></div><div class="qr-dot"></div>
+                </div>
+                <div class="qr-text">KHQR</div>
+            </div>
+
+            <div class="form-field">
+                <label for="paymentReferenceInput">Telegram username or transaction ID</label>
+                <input type="text" id="paymentReferenceInput" placeholder="e.g. @studentname or 123456789" autocomplete="off">
+            </div>
+
+            <div class="consent-row">
+                <input type="checkbox" id="termsCheckbox">
+                <label for="termsCheckbox">I agree to the Terms of Service and acknowledge the DIY Liability Guidelines.</label>
+            </div>
+
+            <button class="submit-btn" id="confirmOrderBtn" disabled>I've Sent the Screenshot</button>
+            <div class="verification-message" id="verificationMessage" aria-live="polite"></div>
+
+            <div class="modal-terms">
+                <div class="modal-terms-title">Payment Instructions</div>
+                <p>Pay exactly <strong>10,000 KHR</strong> via KHQR, then send your screenshot to <strong>@PromptAndPlate</strong> on Telegram for confirmation.</p>
+                <div class="modal-terms-scroll">
+                    <p><strong>Terms & Conditions</strong><br>Orders are confirmed only after your payment screenshot is received. Unverified payments will be released after 2 hours.</p>
+                    <p><strong>Refund Policy</strong><br>Full refunds are available 24 hours before pickup. If the minimum 10-box threshold is not met, the batch is canceled and you receive a full refund.</p>
+                </div>
+            </div>
+
+            <a href="#" class="telegram-btn" onclick="alert('Redirecting to Telegram: @PromptAndPlate'); return false;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                Send Screenshot
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // --- SPA Routing Logic ---
+        function navigate(targetId) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            // Show target page
+            const targetPage = document.getElementById(targetId);
+            if(targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Update Nav Links
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if(link.getAttribute('data-target') === targetId) {
+                    link.classList.add('active');
+                }
+            });
+
+            // Close mobile menu if open
+            const navLinks = document.getElementById('navLinks');
+            if(navLinks.classList.contains('open')) {
+                toggleMobileMenu();
+            }
+        }
+
+        // Attach click events to nav links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                navigate(link.getAttribute('data-target'));
+            });
+        });
+
+        // --- Mobile Menu Logic ---
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinksContainer = document.getElementById('navLinks');
+
+        function toggleMobileMenu() {
+            navLinksContainer.classList.toggle('open');
+            const isOpen = navLinksContainer.classList.contains('open');
+            
+            // Change icon
+            if(isOpen) {
+                mobileMenuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+                document.body.style.overflow = 'hidden';
+            } else {
+                mobileMenuBtn.innerHTML = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>';
+                document.body.style.overflow = '';
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // --- FAQ Accordion Logic ---
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                // Close others
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if(otherItem !== item) otherItem.classList.remove('active');
+                });
+                // Toggle current
+                item.classList.toggle('active');
+            });
+        });
+
+        // --- Countdown Timer Logic ---
+        function getNextDropTimestamp() {
+            const target = new Date(2026, 3, 10, 17, 0, 0);
+            return target.getTime();
+        }
+
+        function formatCountdown(duration) {
+            const h = Math.floor(duration / 3600);
+            const m = Math.floor((duration % 3600) / 60);
+            const s = duration % 60;
+            return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        }
+
+        function startTimer() {
+            const timerElement = document.getElementById('timer');
+            const targetTimestamp = getNextDropTimestamp();
+
+            const update = () => {
+                const now = new Date().getTime();
+                const diffSeconds = Math.max(0, Math.floor((targetTimestamp - now) / 1000));
+
+                if (diffSeconds <= 0) {
+                    timerElement.textContent = 'DROP LIVE';
+                    timerElement.style.color = 'var(--accent-orange)';
+                    clearInterval(countdownInterval);
+                    return;
+                }
+                timerElement.textContent = formatCountdown(diffSeconds);
+            };
+
+            update();
+            const countdownInterval = setInterval(update, 1000);
+        }
+
+        // --- Modal Logic ---
+        const modal = document.getElementById('paymentModal');
+        const openBtn = document.getElementById('openModalBtn');
+        const closeBtn = document.getElementById('closeModalBtn');
+        const confirmBtn = document.getElementById('confirmOrderBtn');
+        const termsCheckbox = document.getElementById('termsCheckbox');
+        const paymentReferenceInput = document.getElementById('paymentReferenceInput');
+        const verificationMessage = document.getElementById('verificationMessage');
+
+        function updateConfirmButtonState() {
+            confirmBtn.disabled = !termsCheckbox.checked;
+        }
+
+        function openModal() {
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+            confirmBtn.textContent = 'Confirm Order';
+            confirmBtn.classList.remove('loading');
+            verificationMessage.textContent = '';
+            updateConfirmButtonState();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function simulatePaymentVerification() {
+            const value = paymentReferenceInput.value.trim();
+            if (!value) {
+                verificationMessage.textContent = 'Please enter your Telegram username or transaction ID to continue.';
+                verificationMessage.style.color = 'var(--accent-orange)';
+                return;
+            }
+
+            confirmBtn.disabled = true;
+            confirmBtn.classList.add('loading');
+            confirmBtn.textContent = 'Verifying payment...';
+            verificationMessage.textContent = 'Verifying payment details...';
+            verificationMessage.style.color = '#f8fafc';
+
+            setTimeout(() => {
+                confirmBtn.textContent = 'Confirmed';
+                confirmBtn.classList.remove('loading');
+                verificationMessage.textContent = 'Payment verified. Your box is reserved!';
+                verificationMessage.style.color = 'var(--accent-lime)';
+            }, 1800);
+        }
+
+        openBtn.addEventListener('click', openModal);
+        closeBtn.addEventListener('click', closeModal);
+        confirmBtn.addEventListener('click', simulatePaymentVerification);
+        termsCheckbox.addEventListener('change', updateConfirmButtonState);
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+        });
+
+        // Initialize
+        startTimer();
+    </script>
+</body>
+</html>
