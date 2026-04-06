@@ -620,83 +620,120 @@
 
         /* --- MODAL --- */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8);
-            backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); display: flex; justify-content: center; align-items: center;
-            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1rem;
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            display: flex; justify-content: center; align-items: center; overflow-y: auto;
+            z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1.5rem 1rem;
         }
         .modal-overlay.active { opacity: 1; pointer-events: all; }
         .modal-content {
-            background: rgba(18, 18, 20, 0.95);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: rgba(12, 12, 14, 0.97);
+            border: 1px solid rgba(255,255,255,0.10);
             border-radius: 28px;
-            padding: 2.5rem;
-            width: 100%; max-width: 420px; position: relative; transform: translateY(24px); transition: transform 0.3s ease;
-            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+            padding: 2rem 1.75rem 1.5rem;
+            width: min(100%, 460px);
+            max-width: 460px;
+            max-height: calc(100vh - 2rem);
+            overflow: hidden;
+            overflow-y: auto;
+            position: relative;
+            transform: translateY(24px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7);
             text-align: center;
-            backdrop-filter: blur(20px);
+            backdrop-filter: blur(24px);
+        }
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+        .modal-content::-webkit-scrollbar-thumb {
+            background: rgba(255,255,255,0.12);
+            border-radius: 999px;
         }
         .modal-overlay.active .modal-content { transform: translateY(0); }
         .close-btn {
-            position: absolute; top: 1.25rem; right: 1.25rem; background: var(--bg-surface-elevated); border: none;
-            color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; transition: color 0.2s; width: 32px; height: 32px;
+            position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(255,255,255,0.06); border: none;
+            color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; transition: color 0.2s, background 0.2s; width: 36px; height: 36px;
             display: flex; align-items: center; justify-content: center; border-radius: 50%;
         }
-        .close-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.1); }
-        .modal-title { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: 0.5rem; }
-        .modal-desc { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 2rem; line-height: 1.5; }
-        
+        .close-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.14); }
+        .modal-title { font-family: var(--font-display); font-size: 1.55rem; margin-bottom: 0.5rem; letter-spacing: -0.03em; }
+        .modal-desc { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.75rem; line-height: 1.7; }
+
+        .modal-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
         .qr-placeholder {
-            width: 220px; height: 220px; margin: 0 auto 1.75rem; background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08); border-radius: 22px; display: flex; flex-direction: column;
-            justify-content: center; align-items: center; gap: 1rem; position: relative; backdrop-filter: blur(10px);
+            width: 190px; height: 190px; margin: 0 auto 1.5rem; background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; gap: 0.85rem; position: relative; backdrop-filter: blur(10px);
         }
         .qr-placeholder::before {
-            content: ''; position: absolute; inset: -2px; border-radius: 24px;
+            content: ''; position: absolute; inset: -2px; border-radius: 26px;
             background: linear-gradient(135deg, rgba(255,87,34,0.8), rgba(204,255,0,0.7));
             opacity: 0.35;
             filter: blur(6px);
         }
-        .qr-icon { width: 80px; height: 80px; background: rgba(255, 255, 255, 0.06); border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 10px; position: relative; z-index: 1; }
-        .qr-dot { background: var(--text-secondary); border-radius: 6px; }
+        .qr-icon { width: 72px; height: 72px; background: rgba(255, 255, 255, 0.05); border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 10px; position: relative; z-index: 1; }
+        .qr-dot { background: rgba(255,255,255,0.18); border-radius: 6px; }
         .qr-dot:nth-child(4) { background: var(--accent-orange); }
-        .qr-text { font-family: var(--font-display); font-weight: 700; color: var(--text-secondary); letter-spacing: 2px; position: relative; z-index: 1; }
+        .qr-text { font-family: var(--font-display); font-weight: 700; color: var(--text-secondary); letter-spacing: 1.8px; position: relative; z-index: 1; }
 
-        .modal-terms { text-align: left; margin-bottom: 1.5rem; }
-        .modal-terms-title { font-weight: 700; color: var(--accent-lime); margin-bottom: 0.75rem; }
-        .modal-terms p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.7; margin-bottom: 0.75rem; }
+        .form-field { margin-bottom: 0; }
+        .form-field label { display: block; margin-bottom: 0.55rem; color: #f8fafc; font-weight: 600; font-size: 0.95rem; }
+        .form-field input {
+            width: 100%; padding: 1rem 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
+            background: rgba(255,255,255,0.04); color: #f8fafc; font-size: 0.95rem;
+            outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+            box-shadow: inset 0 1px 4px rgba(0,0,0,0.15);
+        }
+        .form-field input::placeholder { color: rgba(255,255,255,0.45); }
+        .form-field input:focus {
+            border-color: rgba(204,255,0,0.9);
+            box-shadow: 0 0 0 4px rgba(204,255,0,0.12);
+            transform: translateY(-1px);
+        }
+
+        .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0; text-align: left; padding: 1rem 1rem 1rem 0.85rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.03); }
+        .consent-row input { margin-top: 0.2rem; width: 18px; height: 18px; accent-color: var(--accent-orange); border-radius: 4px; }
+        .consent-row label { color: #f8fafc; font-size: 0.95rem; line-height: 1.6; }
+
+        .submit-btn {
+            width: 100%; padding: 1.05rem; border: none; border-radius: 16px; background: linear-gradient(135deg, #ff6a35, #ff8f56);
+            color: white; font-family: var(--font-display); font-size: 1rem; font-weight: 700;
+            cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
+            box-shadow: 0 20px 40px rgba(255, 87, 34, 0.22);
+        }
+        .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 24px 45px rgba(255, 87, 34, 0.28); }
+        .submit-btn:disabled {
+            background: rgba(255, 87, 34, 0.18); cursor: not-allowed; box-shadow: none;
+        }
+        .submit-btn.loading { filter: brightness(1.05); }
+
+        .verification-message { margin-top: 0.85rem; min-height: 1.25rem; color: #f8fafc; font-size: 0.95rem; }
+
+        .modal-terms { text-align: left; margin-bottom: 1.25rem; padding: 1.5rem; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
+        .modal-terms-title { font-weight: 700; color: var(--accent-lime); margin-bottom: 0.75rem; font-size: 1rem; letter-spacing: 0.02em; }
+        .modal-terms p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1rem; }
         .modal-terms-scroll {
-            max-height: 140px; overflow-y: auto; padding-right: 0.5rem; border: 1px solid rgba(255,255,255,0.08);
+            max-height: 150px; overflow-y: auto; padding-right: 0.5rem; border: 1px solid rgba(255,255,255,0.08);
             border-radius: 16px; background: rgba(255,255,255,0.03); padding: 1rem;
         }
         .modal-terms-scroll p { margin-bottom: 1rem; }
         .modal-terms-scroll::-webkit-scrollbar { width: 8px; }
-        .modal-terms-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.12); border-radius: 999px; }
+        .modal-terms-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
 
-        .form-field { text-align: left; margin-bottom: 1rem; }
-        .form-field label { display: block; margin-bottom: 0.5rem; color: #f8fafc; font-weight: 600; font-size: 0.95rem; }
-        .form-field input {
-            width: 100%; padding: 0.95rem 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
-            background: rgba(255,255,255,0.04); color: #f8fafc; font-size: 0.95rem;
-            outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        .telegram-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; padding: 1rem;
+            background: linear-gradient(135deg, #3AB4FF, #1B85D2);
+            color: white; text-decoration: none; border-radius: 16px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
         }
-        .form-field input:focus {
-            border-color: rgba(204,255,0,0.8);
-            box-shadow: 0 0 0 4px rgba(204,255,0,0.12);
-        }
+        .telegram-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(34, 158, 217, 0.28); }
 
-        .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 1rem; text-align: left; }
-        .consent-row input { margin-top: 0.15rem; width: 18px; height: 18px; accent-color: var(--accent-orange); }
-        .consent-row label { color: #f8fafc; font-size: 0.95rem; line-height: 1.5; }
-
-        .submit-btn {
-            width: 100%; padding: 1rem; border: none; border-radius: 16px; background: var(--accent-orange);
-            color: white; font-family: var(--font-display); font-size: 1rem; font-weight: 700;
-            cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease;
-            box-shadow: 0 0 20px rgba(255, 87, 34, 0.3);
-        }
-        .submit-btn:disabled {
-            background: rgba(255, 87, 34, 0.25); cursor: not-allowed; box-shadow: none;
-        }
         .submit-btn.loading { filter: brightness(1.05); }
 
         .verification-message { margin-top: 0.85rem; min-height: 1.25rem; color: #f8fafc; font-size: 0.95rem; }
@@ -992,18 +1029,20 @@
                 <div class="qr-text">KHQR</div>
             </div>
 
-            <div class="form-field">
-                <label for="paymentReferenceInput">Telegram username or transaction ID</label>
-                <input type="text" id="paymentReferenceInput" placeholder="e.g. @studentname or 123456789" autocomplete="off">
-            </div>
+            <div class="modal-form">
+                <div class="form-field">
+                    <label for="paymentReferenceInput">Telegram username or transaction ID</label>
+                    <input type="text" id="paymentReferenceInput" placeholder="e.g. @studentname or 123456789" autocomplete="off">
+                </div>
 
-            <div class="consent-row">
-                <input type="checkbox" id="termsCheckbox">
-                <label for="termsCheckbox">I agree to the Terms of Service and acknowledge the DIY Liability Guidelines.</label>
-            </div>
+                <div class="consent-row">
+                    <input type="checkbox" id="termsCheckbox">
+                    <label for="termsCheckbox">I agree to the Terms of Service and acknowledge the DIY Liability Guidelines.</label>
+                </div>
 
-            <button class="submit-btn" id="confirmOrderBtn" disabled>I've Sent the Screenshot</button>
-            <div class="verification-message" id="verificationMessage" aria-live="polite"></div>
+                <button class="submit-btn" id="confirmOrderBtn" disabled>I've Sent the Screenshot</button>
+                <div class="verification-message" id="verificationMessage" aria-live="polite"></div>
+            </div>
 
             <div class="modal-terms">
                 <div class="modal-terms-title">Payment Instructions</div>
