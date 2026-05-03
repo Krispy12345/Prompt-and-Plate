@@ -3,28 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Prompt & Plate | AI Culinary Blind Box</title>
+    <title>Snack Blind Box | Mystery Snacks for University Students</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            /* Deep dark mode palette */
-            --bg-base: #09090b;
-            --bg-surface: #121214;
-            --bg-surface-elevated: #18181b;
+            /* Pure White & Pastel Palette */
+            --bg-base: #ffffff;
+            --bg-surface: #fafafe;
+            --bg-surface-elevated: #f5f7fb;
             
-            /* Neon Accents */
-            --accent-orange: #ff5722;
-            --accent-orange-glow: rgba(255, 87, 34, 0.5);
-            --accent-lime: #ccff00;
+            /* Color Palette - Pastel */
+            --accent-pink: #FF8AB5;
+            --accent-pink-light: #FFB4D0;
+            --accent-mint: #A8E6D9;
+            --accent-mint-light: #C7F0E1;
+            --accent-coral: #FFB399;
+            --accent-gold: #FFD699;
+            --accent-lavender: #D7C7FF;
             
             /* Text */
-            --text-primary: #ffffff;
-            --text-secondary: #a1a1aa;
+            --text-primary: #2C2C2C;
+            --text-secondary: #5A5A5A;
+            --text-tertiary: #8A8A8A;
             
             /* Borders */
-            --border-subtle: rgba(255, 255, 255, 0.08);
+            --border-subtle: rgba(0, 0, 0, 0.06);
+            --border-light: rgba(0, 0, 0, 0.08);
             
             /* Fonts */
             --font-display: 'Space Grotesk', sans-serif;
@@ -53,22 +59,31 @@
             content: '';
             position: fixed;
             inset: 0;
-            background: radial-gradient(circle at top left, rgba(255,87,34,0.12), transparent 18%), radial-gradient(circle at bottom right, rgba(204,255,0,0.08), transparent 22%);
+            background: radial-gradient(circle at top left, rgba(255, 138, 181, 0.08), transparent 35%), radial-gradient(circle at bottom right, rgba(168, 230, 217, 0.08), transparent 35%);
             pointer-events: none;
             z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: radial-gradient(circle at 10% 20%, rgba(255, 179, 153, 0.06) 0, transparent 20px), radial-gradient(circle at 90% 80%, rgba(168, 230, 217, 0.06) 0, transparent 18px);
+            pointer-events: none;
+            z-index: -1;
         }
 
         /* Background Ambient Glow */
         .ambient-glow {
             position: fixed;
-            top: 20%;
-            right: -10%;
-            width: 50vw;
-            height: 50vw;
-            background: radial-gradient(circle, var(--accent-orange-glow) 0%, transparent 70%);
-            filter: blur(100px);
+            top: 15%;
+            right: -18%;
+            width: 48vw;
+            height: 48vw;
+            background: radial-gradient(circle, rgba(255,179,186,0.12) 0%, transparent 70%);
+            filter: blur(120px);
             z-index: -1;
-            opacity: 0.4;
+            opacity: 0.6;
             pointer-events: none;
         }
 
@@ -82,11 +97,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            background: rgba(18, 18, 20, 0.7);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border-bottom: 1px solid var(--border-subtle);
             z-index: 100;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
         }
 
         .logo {
@@ -99,6 +115,7 @@
             gap: 0.5rem;
             cursor: pointer;
             z-index: 101;
+            position: relative;
         }
 
         .logo::before {
@@ -106,9 +123,24 @@
             display: inline-block;
             width: 12px;
             height: 12px;
-            background-color: var(--accent-orange);
+            background-color: var(--accent-coral);
             border-radius: 50%;
-            box-shadow: 0 0 10px var(--accent-orange);
+            box-shadow: 0 0 12px var(--accent-coral-glow);
+        }
+
+        .sanrio-tag {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.25rem 0.65rem;
+            background: rgba(255, 138, 181, 0.16);
+            border: 1px solid rgba(255, 138, 181, 0.3);
+            border-radius: 999px;
+            color: var(--accent-coral);
+            font-size: 0.7rem;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 800;
         }
 
         .nav-links {
@@ -122,12 +154,13 @@
             text-decoration: none;
             font-size: 0.875rem;
             font-weight: 500;
-            transition: color 0.3s ease;
+            transition: all 0.3s ease;
             cursor: pointer;
+            position: relative;
         }
 
         .nav-link:hover, .nav-link.active {
-            color: var(--text-primary);
+            color: var(--accent-coral);
         }
 
         .nav-link.active {
@@ -137,34 +170,35 @@
         .nav-link.active::after {
             content: '';
             position: absolute;
-            bottom: -4px;
+            bottom: -6px;
             left: 0;
             width: 100%;
-            height: 2px;
-            background: var(--accent-orange);
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-coral), var(--accent-coral-light));
             border-radius: 2px;
+            box-shadow: 0 2px 8px rgba(255,107,107,0.25);
         }
 
         .countdown-container {
             display: flex;
             align-items: center;
             gap: 0.75rem;
-            background: rgba(255,255,255,0.05);
-            padding: 0.55rem 1rem;
-            border-radius: 100px;
-            border: 1px solid rgba(255,255,255,0.08);
+            background: linear-gradient(135deg, rgba(255,107,107,0.08), rgba(255,179,186,0.08));
+            padding: 0.75rem 1.35rem;
+            border-radius: 24px;
+            border: 1px solid rgba(255,107,107,0.16);
             font-size: 0.875rem;
             z-index: 101;
-            box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+            box-shadow: 0 6px 20px rgba(255,107,107,0.1);
         }
 
-        .countdown-label { color: var(--text-secondary); font-weight: 500; }
+        .countdown-label { color: var(--text-secondary); font-weight: 700; letter-spacing: 0.02em; }
         .timer {
             font-family: var(--font-display);
-            font-weight: 700;
-            color: var(--accent-lime);
+            font-weight: 800;
+            color: var(--accent-coral);
             letter-spacing: 1px;
-            text-shadow: 0 0 8px rgba(204, 255, 0, 0.4);
+            text-shadow: 0 3px 12px rgba(255,107,107,0.18);
         }
 
         .mobile-menu-btn {
@@ -180,18 +214,10 @@
         /* Main Container & SPA Pages */
         main {
             flex: 1;
-            padding: 8.5rem 5% 4rem;
+            padding: 9rem 5% 5rem;
             max-width: 1200px;
             margin: 0 auto;
             width: 100%;
-        }
-        body::before {
-            content: '';
-            position: fixed;
-            inset: 0;
-            background: radial-gradient(circle at top left, rgba(255,87,34,0.12), transparent 18%), radial-gradient(circle at bottom right, rgba(204,255,0,0.08), transparent 22%);
-            pointer-events: none;
-            z-index: -2;
         }
 
         .page {
@@ -208,57 +234,246 @@
             to { opacity: 1; transform: translateY(0); }
         }
 
+        @keyframes bounce {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.08); }
+            50% { transform: scale(1.05); }
+        }
+
         /* --- PAGE 1: HOME (DROP) --- */
         .home-grid {
+            display: none;
+        }
+
+        .page-hero {
+            text-align: center;
+            padding: 3rem 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-size: clamp(2rem, 8vw, 3.2rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        .blind-box-grid {
             display: grid;
-            grid-template-columns: 1fr;
-            gap: 4rem;
-            align-items: center;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .blind-box-card {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 30px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.06), 0 2px 8px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blind-box-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-pink), var(--accent-mint), var(--accent-gold));
+        }
+
+        .blind-box-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12), 0 4px 12px rgba(0, 0, 0, 0.06);
+        }
+
+        .blind-box-card:active {
+            animation: bounce 0.5s ease;
+        }
+
+        .box-emoji {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1;
+        }
+
+        .box-title {
+            font-family: var(--font-display);
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .box-description {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.8rem;
+            line-height: 1.5;
+        }
+
+        .box-price {
+            font-family: var(--font-display);
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--accent-pink);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .price-unit {
+            font-size: 0.7rem;
+            opacity: 0.85;
+            margin-left: 0.3rem;
+        }
+
+        .box-btn {
+            width: 100%;
+            padding: 1.1rem;
+            border: none;
+            border-radius: 18px;
+            background: linear-gradient(135deg, var(--accent-pink), var(--accent-pink-light));
+            color: white;
+            font-family: var(--font-display);
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 24px rgba(255, 138, 181, 0.25);
+        }
+
+        .box-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(255, 138, 181, 0.35);
+        }
+
+        .box-btn:active {
+            transform: translateY(2px);
+        }
+
+        @media (max-width: 768px) {
+            .blind-box-grid {
+                grid-template-columns: 1fr;
+                gap: 1.8rem;
+            }
         }
 
         @media (min-width: 900px) {
-            .home-grid { grid-template-columns: 1fr 1fr; }
+            .home-grid { display: none; }
+        }
+
+        .hero-content {
+            position: relative;
+            padding: 1rem 0;
+        }
+
+        .hero-content::before {
+            content: '';
+            position: absolute;
+            top: -18px;
+            right: -12px;
+            width: 96px;
+            height: 96px;
+            background: radial-gradient(circle, rgba(255,214,238,0.35) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
         }
 
         .hero-content h1 {
             font-family: var(--font-display);
-            font-size: clamp(3rem, 8vw, 4.5rem);
-            line-height: 1.1;
+            font-size: clamp(2.5rem, 6vw, 3.8rem);
+            line-height: 1.05;
             font-weight: 700;
             margin-bottom: 1.5rem;
             letter-spacing: -0.03em;
+            color: var(--text-primary);
         }
 
         .highlight {
-            background: linear-gradient(135deg, #fff, var(--text-secondary));
+            background: linear-gradient(135deg, var(--accent-coral), var(--accent-pink));
             background-clip: text;
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             display: block;
         }
 
-        .highlight-orange {
-            color: var(--accent-orange);
-            text-shadow: 0 0 20px var(--accent-orange-glow);
+        .highlight-coral {
+            color: var(--accent-coral);
+            text-shadow: 0 4px 18px rgba(255,107,107,0.18);
+            font-weight: 800;
         }
 
         .hero-content p {
             font-size: 1.125rem;
             color: var(--text-secondary);
-            line-height: 1.6;
-            max-width: 400px;
+            line-height: 1.75;
+            max-width: 450px;
             margin-bottom: 2rem;
+            font-weight: 500;
         }
 
         .product-card {
-            background: rgba(18, 18, 20, 0.85);
-            border: 1px solid rgba(255,255,255,0.08);
+            background: linear-gradient(135deg, #ffffff 0%, #fff8fb 100%);
+            border: 1px solid rgba(255, 138, 181, 0.18);
             border-radius: 28px;
-            padding: 2.5rem;
+            padding: 4.5rem;
             position: relative;
-            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.35);
+            box-shadow: 0 12px 40px rgba(255, 138, 181, 0.10), 0 2px 10px rgba(0, 0, 0, 0.04);
             overflow: hidden;
-            backdrop-filter: blur(20px);
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .sanrio-sticker {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            padding: 0.75rem 1rem;
+            border-radius: 24px;
+            background: rgba(255, 214, 238, 0.9);
+            border: 1px solid rgba(255, 138, 181, 0.35);
+            box-shadow: 0 10px 30px rgba(255, 138, 181, 0.12);
+            font-weight: 700;
+            color: var(--accent-coral);
+            backdrop-filter: blur(8px);
+            z-index: 2;
+        }
+
+        .sticker-icon {
+            font-size: 1.25rem;
+            transform: translateY(-1px);
+        }
+
+        .sticker-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.06);
         }
 
         .product-card::before {
@@ -267,140 +482,197 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, var(--accent-orange), #ff9800);
+            height: 5px;
+            background: linear-gradient(90deg, var(--accent-coral), var(--accent-pink), var(--accent-mint));
+            box-shadow: 0 4px 14px rgba(255, 138, 181, 0.18);
+        }
+
+        .sanrio-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            margin-top: 0.5rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            background: rgba(255, 214, 238, 0.4);
+            border: 1px solid rgba(255, 138, 181, 0.25);
+            color: var(--accent-coral);
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
         }
 
         .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 2rem; }
-        .card-title { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; }
+        .card-title { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; color: var(--text-primary); }
         .badge {
-            background: rgba(255, 87, 34, 0.1);
-            color: var(--accent-orange);
-            padding: 0.25rem 0.75rem;
-            border-radius: 100px;
+            background: linear-gradient(135deg, rgba(255,107,107,0.08), rgba(255,179,186,0.06));
+            color: var(--accent-coral);
+            padding: 0.35rem 0.9rem;
+            border-radius: 24px;
             font-size: 0.75rem;
-            font-weight: 600;
+            font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 1px;
-            border: 1px solid rgba(255, 87, 34, 0.2);
+            letter-spacing: 1.2px;
+            border: 1px solid rgba(255,107,107,0.25);
+            box-shadow: 0 2px 8px rgba(255,107,107,0.12);
         }
 
-        .price { font-family: var(--font-display); font-size: 3.75rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: baseline; gap: 0.5rem; letter-spacing: -0.045em; color: var(--text-primary); text-shadow: 0 0 16px rgba(255, 255, 255, 0.08); }
+        .price { font-family: var(--font-display); font-size: 3.75rem; font-weight: 800; margin-bottom: 2rem; display: flex; align-items: baseline; gap: 0.5rem; letter-spacing: -0.045em; color: var(--accent-coral); text-shadow: 0 4px 12px rgba(255,107,107,0.15); }
         .currency { font-size: 1.15rem; color: var(--text-secondary); font-weight: 600; letter-spacing: 0.08em; margin-top: 0.3rem; }
 
-        .contents-title { font-size: 0.875rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 1rem; font-weight: 600; }
-        .contents-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2.5rem; }
+        .contents-title { font-size: 0.825rem; color: var(--text-tertiary); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 1.2rem; font-weight: 700; }
+        .contents-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-bottom: 2.5rem; }
         .content-item {
-            background: var(--bg-surface-elevated);
-            padding: 1rem;
-            border-radius: 12px;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            padding: 1.2rem;
+            border-radius: 16px;
             border: 1px solid var(--border-subtle);
             font-size: 0.875rem;
             display: flex;
             align-items: flex-start;
-            gap: 0.75rem;
-            transition: transform 0.2s ease;
+            gap: 0.85rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
-        .content-item:hover { transform: translateY(-2px); border-color: rgba(255, 255, 255, 0.15); }
-        .item-icon { font-size: 1.25rem; line-height: 1; }
-        .item-text { color: #f8fafc; font-weight: 500; line-height: 1.4; }
+        .content-item:hover { transform: translateY(-2px); border-color: rgba(255,107,107,0.25); box-shadow: 0 4px 16px rgba(255,107,107,0.08); }
+        .item-icon { font-size: 1.4rem; line-height: 1; }
+        .item-text { color: var(--text-primary); font-weight: 600; line-height: 1.5; }
 
-        .scarcity-container { margin-bottom: 2rem; background: rgba(204, 255, 0, 0.03); border: 1px solid rgba(204, 255, 0, 0.1); padding: 1rem; border-radius: 12px; }
-        .scarcity-header { display: flex; justify-content: space-between; margin-bottom: 0.75rem; font-size: 0.875rem; font-weight: 600; }
-        .scarcity-text { color: var(--accent-lime); animation: pulse 2s infinite; }
-        .scarcity-numbers { color: var(--text-secondary); }
-        .progress-bar { width: 100%; height: 6px; background: var(--bg-base); border-radius: 100px; overflow: hidden; }
-        .progress-fill { height: 100%; width: 60%; background: var(--accent-lime); border-radius: 100px; box-shadow: 0 0 10px rgba(204, 255, 0, 0.5); }
+        .scarcity-container { margin-bottom: 2rem; background: linear-gradient(135deg, rgba(255,107,107,0.06), rgba(255,179,186,0.04)); border: 1px solid rgba(255,107,107,0.15); padding: 1.3rem; border-radius: 16px; box-shadow: 0 4px 12px rgba(255,107,107,0.08); }
+        .scarcity-header { display: flex; justify-content: space-between; margin-bottom: 0.85rem; font-size: 0.875rem; font-weight: 700; }
+        .scarcity-text { color: var(--accent-coral); animation: pulse 2s infinite; font-weight: 700; }
+        .scarcity-numbers { color: var(--text-secondary); font-weight: 600; }
+        .progress-bar { width: 100%; height: 8px; background: rgba(255,107,107,0.1); border-radius: 24px; overflow: hidden; }
+        .progress-fill { height: 100%; width: 60%; background: linear-gradient(90deg, var(--accent-coral), var(--accent-coral-light)); border-radius: 24px; box-shadow: 0 2px 10px rgba(255,107,107,0.35); }
 
         @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
 
         .cta-btn {
-            width: 100%; padding: 1.25rem; background: var(--accent-orange); color: white; border: none; border-radius: 12px;
+            width: 100%; padding: 1.4rem; background: linear-gradient(135deg, var(--accent-coral), var(--accent-coral-light)); color: white; border: none; border-radius: 24px;
             font-family: var(--font-display); font-size: 1.125rem; font-weight: 700; cursor: pointer; transition: all 0.3s ease;
-            box-shadow: 0 0 20px rgba(255, 87, 34, 0.4); position: relative; overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255,107,107,0.3); position: relative; overflow: hidden;
         }
         .cta-btn::after {
             content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%;
-            background: linear-gradient(transparent, rgba(255,255,255,0.2), transparent); transform: rotate(45deg); transition: 0.5s; opacity: 0;
+            background: linear-gradient(transparent, rgba(255,255,255,0.3), transparent); transform: rotate(45deg); transition: 0.5s; opacity: 0;
         }
-        .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 30px rgba(255, 87, 34, 0.6); background: #ff6e40; }
+        .cta-btn:hover { transform: translateY(-3px); box-shadow: 0 12px 35px rgba(255,107,107,0.4); }
         .cta-btn:hover::after { opacity: 1; left: 100%; }
 
         /* --- PAGE 2: HOW IT WORKS --- */
-        .page-header { text-align: center; margin-bottom: 4rem; }
-        .page-header h2 { font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem; }
-        .page-header p { color: var(--text-secondary); max-width: 500px; margin: 0 auto; line-height: 1.6; }
+        .page-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+        .page-header::before {
+            content: '✧';
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 1.9rem;
+            color: rgba(255, 138, 181, 0.45);
+        }
+        .page-header h2 { font-family: var(--font-display); font-size: 3rem; margin-bottom: 1rem; color: var(--text-primary); }
+        .page-header p { color: var(--text-secondary); max-width: 500px; margin: 0 auto; line-height: 1.7; font-size: 1.05rem; }
         
         .how-grid { display: grid; grid-template-columns: 1fr; gap: 1.75rem; }
         .how-step-card {
-            background: rgba(18, 18, 20, 0.85);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 28px;
-            padding: 2rem;
-            backdrop-filter: blur(18px);
-            box-shadow: 0 24px 60px rgba(0,0,0,0.32);
-            transition: transform 0.3s ease, border-color 0.3s ease;
+            background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 24px;
+            padding: 2.5rem;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .how-step-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent-coral), var(--accent-pink));
         }
         .how-step-card:hover {
-            transform: translateY(-4px);
-            border-color: rgba(204,255,0,0.35);
+            transform: translateY(-6px);
+            border-color: rgba(255,107,107,0.3);
+            box-shadow: 0 16px 40px rgba(255,107,107,0.15);
         }
-        .how-step-number { font-family: var(--font-display); font-size: 2rem; font-weight: 700; color: var(--accent-lime); margin-bottom: 1rem; }
-        .how-step-title { color: #f8fafc; font-size: 1.4rem; margin-bottom: 0.85rem; }
-        .how-step-copy { color: var(--text-secondary); line-height: 1.8; }
+        .how-step-number { font-family: var(--font-display); font-size: 2.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-coral), var(--accent-pink)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; }
+        .how-step-title { color: var(--text-primary); font-size: 1.5rem; margin-bottom: 0.85rem; font-weight: 700; }
+        .how-step-copy { color: var(--text-secondary); line-height: 1.8; font-weight: 500; }
 
         .faq-list { max-width: 700px; margin: 0 auto; display: grid; gap: 1rem; }
         .faq-details {
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 20px;
+            background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
             overflow: hidden;
-            transition: border-color 0.3s ease, background 0.3s ease;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
         .faq-details[open] {
-            border-color: var(--accent-orange);
-            background: rgba(255,87,34,0.08);
+            border-color: rgba(255,107,107,0.25);
+            background: linear-gradient(135deg, rgba(255,107,107,0.02), rgba(255,179,186,0.02));
+            box-shadow: 0 6px 20px rgba(255,107,107,0.1);
         }
         .faq-summary {
             list-style: none;
-            padding: 1.4rem 1.5rem;
+            padding: 1.5rem 1.75rem;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            color: #f8fafc;
+            color: var(--text-primary);
             font-weight: 600;
             font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+        .faq-summary:hover {
+            color: var(--accent-coral);
         }
         .faq-summary::marker { display: none; }
         .faq-summary::after {
             content: '▸';
             transition: transform 0.3s ease;
-            color: var(--accent-orange);
+            color: var(--accent-coral);
+            font-weight: 700;
         }
         .faq-details[open] .faq-summary::after { transform: rotate(90deg); }
         .faq-content {
-            padding: 0 1.5rem 1.5rem;
+            padding: 0 1.75rem 1.5rem;
             color: var(--text-secondary);
-            line-height: 1.75;
+            line-height: 1.8;
             font-size: 0.96rem;
+            font-weight: 500;
         }
 
-        .about-lead { color: #f8fafc; line-height: 1.9; max-width: 760px; margin: 0 auto; font-size: 1.05rem; }
+        .about-lead { color: var(--text-primary); line-height: 2; max-width: 760px; margin: 0 auto; font-size: 1.1rem; font-weight: 500; }
 
         .credits-grid {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 1rem;
-            margin-top: 1.75rem;
+            gap: 1.5rem;
+            margin-top: 2rem;
         }
         .credits-grid div {
             display: flex;
             flex-direction: column;
-            gap: 0.25rem;
+            gap: 0.5rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%);
+            border-radius: 16px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
         }
-        .credits-grid .credits-label { color: var(--text-secondary); font-size: 0.9rem; }
-        .credits-grid .credits-value { color: var(--text-primary); font-weight: 600; }
+        .credits-grid .credits-label { color: var(--text-secondary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.8px; font-weight: 600; }
+        .credits-grid .credits-value { color: var(--accent-coral); font-weight: 700; font-size: 1.1rem; }
 
         @media (min-width: 640px) {
             .credits-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -416,116 +688,129 @@
         }
 
         .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; }
-        .step-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2rem; text-align: center; transition: transform 0.3s; }
-        .step-card:hover { transform: translateY(-5px); border-color: var(--accent-orange); }
-        .step-number { font-family: var(--font-display); font-size: 4rem; font-weight: 700; color: var(--bg-surface-elevated); -webkit-text-stroke: 1px var(--accent-orange); margin-bottom: 1rem; line-height: 1; }
-        .step-title { font-size: 1.25rem; font-weight: 600; margin-bottom: 1rem; }
-        .step-desc { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.5; }
+        .step-card { background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 2.5rem 2rem; text-align: center; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06); }
+        .step-card:hover { transform: translateY(-6px); border-color: rgba(255,107,107,0.3); box-shadow: 0 12px 35px rgba(255,107,107,0.15); }
+        .step-number { font-family: var(--font-display); font-size: 3.5rem; font-weight: 800; background: linear-gradient(135deg, var(--accent-coral), var(--accent-pink)); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; margin-bottom: 1rem; line-height: 1; }
+        .step-title { font-size: 1.35rem; font-weight: 700; margin-bottom: 0.85rem; color: var(--text-primary); }
+        .step-desc { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; font-weight: 500; }
 
         /* --- PAGE 3: ARCHIVE --- */
         .archive-empty {
             text-align: center;
-            padding: 5rem 2rem;
-            background: var(--bg-surface);
-            border: 1px dashed var(--border-subtle);
-            border-radius: 24px;
+            padding: 6rem 3rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(250,250,250,0.5) 100%);
+            border: 2px dashed rgba(255,107,107,0.15);
+            border-radius: 28px;
             max-width: 600px;
             margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.05);
         }
         .archive-empty .empty-icon {
-            font-size: 3rem;
+            font-size: 4rem;
             margin-bottom: 1.5rem;
-            opacity: 0.5;
+            opacity: 0.6;
         }
         .archive-empty h3 {
             font-family: var(--font-display);
-            font-size: 1.5rem;
-            margin-bottom: 0.75rem;
+            font-size: 1.65rem;
+            margin-bottom: 0.85rem;
+            color: var(--text-primary);
+            font-weight: 700;
         }
         .archive-empty p {
             color: var(--text-secondary);
-            line-height: 1.6;
+            line-height: 1.7;
+            font-size: 1rem;
+            font-weight: 500;
         }
 
         /* --- PAGE 4: ABOUT US --- */
         .about-container { max-width: 800px; margin: 0 auto; }
-        .about-image { width: 100%; height: 300px; background: linear-gradient(45deg, var(--bg-surface-elevated), var(--bg-surface)); border-radius: 24px; margin-bottom: 3rem; border: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); color: var(--text-secondary); font-size: 1.5rem; }
-        .about-text p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 1.5rem; font-size: 1.1rem; }
-        .about-text strong { color: var(--text-primary); }
+        .about-image { width: 100%; height: 350px; background: linear-gradient(135deg, #fafafa 0%, #f5f5f5 100%); border-radius: 28px; margin-bottom: 3rem; border: 2px solid rgba(255,107,107,0.12); display: flex; align-items: center; justify-content: center; font-family: var(--font-display); color: var(--text-secondary); font-size: 1.6rem; font-weight: 700; box-shadow: 0 8px 28px rgba(255,107,107,0.08); }
+        .about-text p { color: var(--text-secondary); line-height: 1.9; margin-bottom: 1.75rem; font-size: 1.1rem; font-weight: 500; }
+        .about-text strong { color: var(--accent-coral); font-weight: 700; }
         
         .credits-box {
             margin: 2.5rem 0;
             padding: 2rem;
-            background: var(--bg-surface-elevated);
-            border: 1px solid var(--border-subtle);
+            background: linear-gradient(135deg, rgba(255,107,107,0.04), rgba(255,179,186,0.03));
+            border: 1px solid rgba(255,107,107,0.12);
             border-radius: 16px;
             position: relative;
             overflow: hidden;
+            box-shadow: 0 4px 15px rgba(255,107,107,0.06);
         }
         .credits-box::before {
             content: '';
             position: absolute;
             top: 0; left: 0; width: 4px; height: 100%;
-            background: var(--accent-lime);
+            background: linear-gradient(180deg, var(--accent-coral), var(--accent-pink));
         }
         .credits-box h4 {
             font-family: var(--font-display);
-            font-size: 1.25rem;
-            color: var(--accent-lime);
-            margin-bottom: 1.25rem;
+            font-size: 1.35rem;
+            color: var(--accent-coral);
+            margin-bottom: 1.5rem;
             letter-spacing: 0.5px;
+            font-weight: 800;
         }
         .credits-row {
             display: flex;
             flex-direction: column;
-            gap: 0.75rem;
+            gap: 1rem;
         }
         .credits-row div {
             display: flex;
             flex-direction: column;
+            gap: 0.35rem;
         }
         @media (min-width: 600px) {
             .credits-row div {
                 flex-direction: row;
                 align-items: baseline;
-                gap: 0.5rem;
+                gap: 0.75rem;
             }
         }
         .credits-label {
             color: var(--text-secondary);
-            font-size: 0.9rem;
-            min-width: 120px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            min-width: 140px;
         }
         .credits-value {
-            color: var(--text-primary);
-            font-weight: 500;
+            color: var(--accent-coral);
+            font-weight: 700;
+            font-size: 1.05rem;
         }
 
-        .mission-box { background: rgba(255, 87, 34, 0.05); border-left: 4px solid var(--accent-orange); padding: 2rem; border-radius: 0 16px 16px 0; margin-top: 3rem; }
-        .mission-box h3 { font-family: var(--font-display); margin-bottom: 1rem; color: var(--accent-orange); }
+        .mission-box { background: linear-gradient(135deg, rgba(255,107,107,0.06), rgba(255,179,186,0.04)); border-left: 5px solid var(--accent-coral); padding: 2.5rem; border-radius: 0 18px 18px 0; margin-top: 3rem; box-shadow: 0 6px 20px rgba(255,107,107,0.1); border: 1px solid rgba(255,107,107,0.12); }
+        .mission-box h3 { font-family: var(--font-display); margin-bottom: 1.2rem; color: var(--accent-coral); font-size: 1.4rem; font-weight: 800; }
 
         /* --- PAGE 5: FAQ --- */
         .faq-container { max-width: 700px; margin: 0 auto; }
-        .faq-item { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; margin-bottom: 1rem; overflow: hidden; }
-        .faq-question { padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 600; transition: background 0.2s; }
-        .faq-question:hover { background: var(--bg-surface-elevated); }
-        .faq-icon { transition: transform 0.3s; color: var(--accent-orange); }
+        .faq-item { background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%); border: 1px solid var(--border-subtle); border-radius: 16px; margin-bottom: 1.2rem; overflow: hidden; transition: all 0.3s ease; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04); }
+        .faq-item:hover { box-shadow: 0 6px 20px rgba(255,107,107,0.1); border-color: rgba(255,107,107,0.15); }
+        .faq-question { padding: 1.6rem 1.75rem; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-weight: 700; transition: all 0.2s ease; color: var(--text-primary); font-size: 1rem; }
+        .faq-question:hover { color: var(--accent-coral); }
+        .faq-icon { transition: transform 0.3s ease; color: var(--accent-coral); font-weight: 700; font-size: 1.2rem; }
         .faq-item.active .faq-icon { transform: rotate(45deg); }
-        .faq-answer { padding: 0 1.5rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text-secondary); line-height: 1.6; }
-        .faq-item.active .faq-answer { padding: 0 1.5rem 1.5rem; max-height: 200px; }
+        .faq-answer { padding: 0 1.75rem; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; color: var(--text-secondary); line-height: 1.7; font-weight: 500; }
+        .faq-item.active .faq-answer { padding: 0 1.75rem 1.75rem; max-height: 200px; }
 
         /* --- PAGE 6: TERMS & POLICY --- */
         .terms-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; gap: 3rem; }
-        .terms-block { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 2.5rem; }
-        .terms-block h3 { font-family: var(--font-display); font-size: 1.75rem; color: var(--accent-orange); margin-bottom: 1.5rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; }
-        .terms-block h4 { font-family: var(--font-display); font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.75rem; margin-top: 1.5rem; }
-        .terms-block p { color: var(--text-secondary); line-height: 1.7; font-size: 0.95rem; margin-bottom: 1rem; }
+        .terms-block { background: linear-gradient(135deg, #ffffff 0%, #fefefe 100%); border: 1px solid var(--border-subtle); border-radius: 20px; padding: 3rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04); }
+        .terms-block h3 { font-family: var(--font-display); font-size: 1.85rem; color: var(--accent-coral); margin-bottom: 1.5rem; border-bottom: 2px solid rgba(255,107,107,0.15); padding-bottom: 1.2rem; }
+        .terms-block h4 { font-family: var(--font-display); font-size: 1.15rem; color: var(--text-primary); margin-bottom: 0.85rem; margin-top: 1.75rem; font-weight: 700; }
+        .terms-block p { color: var(--text-secondary); line-height: 1.8; font-size: 0.96rem; margin-bottom: 1.2rem; font-weight: 500; }
 
         /* --- FOOTER --- */
         footer {
-            background: var(--bg-surface);
-            border-top: 1px solid var(--border-subtle);
-            padding: 4rem 5% 2rem;
+            background: linear-gradient(135deg, var(--bg-surface) 0%, rgba(250,250,250,0.5) 100%);
+            border-top: 2px solid rgba(255,107,107,0.1);
+            padding: 4.5rem 5% 2.5rem;
             margin-top: auto;
         }
         .footer-content {
@@ -534,7 +819,7 @@
             display: grid;
             grid-template-columns: repeat(3, minmax(220px, 1fr));
             column-gap: 3.5rem;
-            row-gap: 2rem;
+            row-gap: 2.5rem;
             align-items: start;
         }
         .footer-brand,
@@ -542,21 +827,23 @@
         .footer-contact {
             display: flex;
             flex-direction: column;
-            gap: 1rem;
+            gap: 1.2rem;
         }
         .footer-brand p {
             color: var(--text-secondary);
-            margin-top: 1rem;
-            line-height: 1.6;
-            font-size: 0.95rem;
+            margin-top: 0.5rem;
+            line-height: 1.7;
+            font-size: 0.96rem;
             max-width: 360px;
+            font-weight: 500;
         }
         .footer-links h4,
         .footer-contact h4 {
             font-family: var(--font-display);
             color: var(--text-primary);
-            font-size: 1.1rem;
-            margin-bottom: 0.5rem;
+            font-size: 1.15rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
         }
         .footer-links {
             max-width: 280px;
@@ -565,13 +852,14 @@
             color: var(--text-secondary);
             text-decoration: none;
             cursor: pointer;
-            transition: color 0.2s, transform 0.2s;
+            transition: all 0.3s ease;
             font-size: 0.95rem;
             display: inline-block;
+            font-weight: 500;
         }
         .footer-links .footer-link:hover {
-            color: var(--accent-orange);
-            transform: translateX(2px);
+            color: var(--accent-coral);
+            transform: translateX(4px);
         }
         .footer-contact p {
             color: var(--text-secondary);
@@ -579,15 +867,17 @@
             display: flex;
             align-items: center;
             gap: 0.75rem;
+            font-weight: 500;
         }
         .footer-bottom {
             max-width: 1200px;
-            margin: 3rem auto 0;
-            padding-top: 2rem;
-            border-top: 1px solid var(--border-subtle);
+            margin: 3.5rem auto 0;
+            padding-top: 2.5rem;
+            border-top: 2px solid rgba(255,107,107,0.1);
             text-align: center;
             color: var(--text-secondary);
             font-size: 0.875rem;
+            font-weight: 500;
             display: flex;
             justify-content: center;
             align-items: center;
@@ -599,9 +889,9 @@
             align-items: center;
             justify-content: center;
             padding: 0.25rem 0.65rem;
-            border: 1px solid rgba(255,255,255,0.12);
-            border-radius: 999px;
-            background: rgba(255,255,255,0.04);
+            border: 1px solid rgba(0,0,0,0.12);
+            border-radius: 24px;
+            background: rgba(0,0,0,0.04);
             color: var(--text-secondary);
             font-size: 0.75rem;
             letter-spacing: 0.05em;
@@ -620,45 +910,44 @@
 
         /* --- MODAL --- */
         .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85);
-            backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
             display: flex; justify-content: center; align-items: center; overflow-y: auto;
             z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; padding: 1.5rem 1rem;
         }
         .modal-overlay.active { opacity: 1; pointer-events: all; }
         .modal-content {
-            background: rgba(12, 12, 14, 0.97);
-            border: 1px solid rgba(255,255,255,0.10);
+            background: linear-gradient(135deg, #ffffff 0%, #fafafe 100%);
+            border: 1px solid var(--border-subtle);
             border-radius: 28px;
-            padding: 2rem 1.75rem 1.5rem;
-            width: min(100%, 460px);
-            max-width: 460px;
-            max-height: calc(100vh - 2rem);
-            overflow: hidden;
+            padding: 2.5rem 2rem 2rem;
+            width: min(100%, 480px);
+            max-width: 480px;
+            max-height: 80vh;
             overflow-y: auto;
             position: relative;
             transform: translateY(24px);
             transition: transform 0.3s ease;
-            box-shadow: 0 40px 110px rgba(0, 0, 0, 0.7);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1), 0 8px 24px rgba(0, 0, 0, 0.06);
             text-align: center;
-            backdrop-filter: blur(24px);
+            backdrop-filter: blur(10px);
         }
         .modal-content::-webkit-scrollbar {
-            width: 10px;
+            width: 8px;
         }
         .modal-content::-webkit-scrollbar-thumb {
-            background: rgba(255,255,255,0.12);
-            border-radius: 999px;
+            background: rgba(255,107,107,0.2);
+            border-radius: 24px;
         }
         .modal-overlay.active .modal-content { transform: translateY(0); }
         .close-btn {
-            position: absolute; top: 1.25rem; right: 1.25rem; background: rgba(255,255,255,0.06); border: none;
-            color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; transition: color 0.2s, background 0.2s; width: 36px; height: 36px;
+            position: absolute; top: 1.5rem; right: 1.5rem; background: rgba(255,107,107,0.08); border: none;
+            color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; transition: all 0.2s ease; width: 40px; height: 40px;
             display: flex; align-items: center; justify-content: center; border-radius: 50%;
         }
-        .close-btn:hover { color: var(--text-primary); background: rgba(255,255,255,0.14); }
-        .modal-title { font-family: var(--font-display); font-size: 1.55rem; margin-bottom: 0.5rem; letter-spacing: -0.03em; }
-        .modal-desc { color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 1.75rem; line-height: 1.7; }
+        .close-btn:hover { color: var(--accent-coral); background: rgba(255,107,107,0.15); }
+        .modal-title { font-family: var(--font-display); font-size: 1.65rem; margin-bottom: 0.75rem; letter-spacing: -0.03em; color: var(--text-primary); font-weight: 800; }
+        .modal-desc { color: var(--text-secondary); font-size: 0.96rem; margin-bottom: 1.75rem; line-height: 1.7; font-weight: 500; }
 
         .modal-form {
             display: flex;
@@ -668,82 +957,96 @@
             text-align: left;
         }
         .qr-placeholder {
-            width: 190px; height: 190px; margin: 0 auto 1.5rem; background: rgba(255,255,255,0.04);
-            border: 1px solid rgba(255,255,255,0.12); border-radius: 24px; display: flex; flex-direction: column;
+            width: 190px; height: 190px; margin: 0 auto 1.5rem; background: rgba(0,0,0,0.02);
+            border: 1px solid rgba(0,0,0,0.12); border-radius: 24px; display: flex; flex-direction: column;
             justify-content: center; align-items: center; gap: 0.85rem; position: relative; backdrop-filter: blur(10px);
         }
         .qr-placeholder::before {
             content: ''; position: absolute; inset: -2px; border-radius: 26px;
-            background: linear-gradient(135deg, rgba(255,87,34,0.8), rgba(204,255,0,0.7));
+            background: linear-gradient(135deg, rgba(255,107,107,0.8), rgba(184,184,255,0.7));
             opacity: 0.35;
             filter: blur(6px);
         }
-        .qr-icon { width: 72px; height: 72px; background: rgba(255, 255, 255, 0.05); border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 10px; position: relative; z-index: 1; }
-        .qr-dot { background: rgba(255,255,255,0.18); border-radius: 6px; }
-        .qr-dot:nth-child(4) { background: var(--accent-orange); }
+        .qr-icon { width: 72px; height: 72px; background: rgba(0, 0, 0, 0.05); border-radius: 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 10px; position: relative; z-index: 1; }
+        .qr-dot { background: rgba(0,0,0,0.18); border-radius: 6px; }
+        .qr-dot:nth-child(4) { background: var(--accent-coral); }
         .qr-text { font-family: var(--font-display); font-weight: 700; color: var(--text-secondary); letter-spacing: 1.8px; position: relative; z-index: 1; }
 
         .form-field { margin-bottom: 0; }
-        .form-field label { display: block; margin-bottom: 0.55rem; color: #f8fafc; font-weight: 600; font-size: 0.95rem; }
+        .form-field label { display: block; margin-bottom: 0.65rem; color: var(--text-primary); font-weight: 700; font-size: 0.95rem; }
         .form-field input {
-            width: 100%; padding: 1rem 1rem; border-radius: 16px; border: 1px solid rgba(255,255,255,0.12);
-            background: rgba(255,255,255,0.04); color: #f8fafc; font-size: 0.95rem;
-            outline: none; transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-            box-shadow: inset 0 1px 4px rgba(0,0,0,0.15);
+            width: 100%; padding: 1.1rem 1.2rem; border-radius: 16px; border: 1.5px solid rgba(45,55,72,0.12);
+            background: rgba(255,255,255,0.8); color: var(--text-primary); font-size: 0.95rem;
+            outline: none; transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
         }
-        .form-field input::placeholder { color: rgba(255,255,255,0.45); }
+        .form-field input::placeholder { color: rgba(0,0,0,0.40); }
         .form-field input:focus {
-            border-color: rgba(204,255,0,0.9);
-            box-shadow: 0 0 0 4px rgba(204,255,0,0.12);
-            transform: translateY(-1px);
+            border-color: var(--accent-coral);
+            box-shadow: 0 0 0 4px rgba(255,107,107,0.1), 0 4px 12px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
         }
 
-        .consent-row { display: flex; align-items: flex-start; gap: 0.75rem; margin-bottom: 0; text-align: left; padding: 1rem 1rem 1rem 0.85rem; border-radius: 18px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.03); }
-        .consent-row input { margin-top: 0.2rem; width: 18px; height: 18px; accent-color: var(--accent-orange); border-radius: 4px; }
-        .consent-row label { color: #f8fafc; font-size: 0.95rem; line-height: 1.6; }
+        .form-field select {
+            width: 100%; padding: 1.1rem 1.2rem; border-radius: 16px; border: 1.5px solid rgba(0,0,0,0.08);
+            background: rgba(255,255,255,0.9); color: var(--text-primary); font-size: 0.95rem;
+            outline: none; transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            cursor: pointer;
+            font-family: var(--font-body);
+        }
+
+        .form-field select:focus {
+            border-color: var(--accent-pink);
+            box-shadow: 0 0 0 4px rgba(255, 138, 181, 0.12), 0 4px 12px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+
+        .form-field select option {
+            background: white;
+            color: var(--text-primary);
+            padding: 0.8rem;
+        }
+
+        .consent-row { display: flex; align-items: flex-start; gap: 0.9rem; margin-bottom: 0; text-align: left; padding: 1.1rem 1.2rem; border-radius: 16px; border: 1px solid rgba(45,55,72,0.12); background: rgba(255,107,107,0.03); transition: all 0.2s ease; box-shadow: 0 2px 8px rgba(0,0,0,0.04); }
+        .consent-row:hover { background: rgba(255,107,107,0.06); border-color: rgba(255,107,107,0.2); }
+        .consent-row input { margin-top: 0.35rem; width: 18px; height: 18px; accent-color: var(--accent-coral); border-radius: 4px; cursor: pointer; }
+
+        .consent-row label { color: var(--text-primary); font-size: 0.95rem; line-height: 1.6; cursor: pointer; font-weight: 500; }
 
         .submit-btn {
-            width: 100%; padding: 1.05rem; border: none; border-radius: 16px; background: linear-gradient(135deg, #ff6a35, #ff8f56);
-            color: white; font-family: var(--font-display); font-size: 1rem; font-weight: 700;
-            cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: 0 20px 40px rgba(255, 87, 34, 0.22);
+            width: 100%; padding: 1.2rem; border: none; border-radius: 16px; background: linear-gradient(135deg, var(--accent-coral), var(--accent-coral-light));
+            color: white; font-family: var(--font-display); font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(255,107,107,0.3);
         }
-        .submit-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 24px 45px rgba(255, 87, 34, 0.28); }
+        .submit-btn:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(255,107,107,0.4); }
         .submit-btn:disabled {
-            background: rgba(255, 87, 34, 0.18); cursor: not-allowed; box-shadow: none;
+            background: rgba(255,107,107,0.15); cursor: not-allowed; box-shadow: none;
         }
-        .submit-btn.loading { filter: brightness(1.05); }
+        .submit-btn.loading { filter: brightness(1.08); }
 
-        .verification-message { margin-top: 0.85rem; min-height: 1.25rem; color: #f8fafc; font-size: 0.95rem; }
+        .verification-message { margin-top: 0.85rem; min-height: 1.25rem; color: var(--text-primary); font-size: 0.95rem; font-weight: 500; }
 
-        .modal-terms { text-align: left; margin-bottom: 1.25rem; padding: 1.5rem; border-radius: 22px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.10); box-shadow: inset 0 1px 0 rgba(255,255,255,0.04); }
-        .modal-terms-title { font-weight: 700; color: var(--accent-lime); margin-bottom: 0.75rem; font-size: 1rem; letter-spacing: 0.02em; }
-        .modal-terms p { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.75; margin-bottom: 1rem; }
+        .modal-terms { text-align: left; margin-bottom: 1.5rem; padding: 1.5rem; border-radius: 16px; background: linear-gradient(135deg, rgba(255,107,107,0.03), rgba(255,179,186,0.02)); border: 1px solid rgba(255,107,107,0.12); box-shadow: inset 0 1px 0 rgba(255,255,255,0.5); }
+        .modal-terms-title { font-weight: 800; color: var(--accent-coral); margin-bottom: 0.85rem; font-size: 1.05rem; letter-spacing: 0.03em; }
+        .modal-terms p { color: var(--text-secondary); font-size: 0.93rem; line-height: 1.75; margin-bottom: 1rem; font-weight: 500; }
         .modal-terms-scroll {
-            max-height: 150px; overflow-y: auto; padding-right: 0.5rem; border: 1px solid rgba(255,255,255,0.08);
-            border-radius: 16px; background: rgba(255,255,255,0.03); padding: 1rem;
+            max-height: 150px; overflow-y: auto; padding-right: 0.75rem; border: 1px solid rgba(255,107,107,0.12);
+            border-radius: 12px; background: rgba(255,107,107,0.02); padding: 1rem;
         }
         .modal-terms-scroll p { margin-bottom: 1rem; }
-        .modal-terms-scroll::-webkit-scrollbar { width: 8px; }
-        .modal-terms-scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 999px; }
+        .modal-terms-scroll::-webkit-scrollbar { width: 6px; }
+        .modal-terms-scroll::-webkit-scrollbar-thumb { background: rgba(255,107,107,0.25); border-radius: 24px; }
 
         .telegram-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; padding: 1rem;
-            background: linear-gradient(135deg, #3AB4FF, #1B85D2);
-            color: white; text-decoration: none; border-radius: 16px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
-        }
-        .telegram-btn:hover { transform: translateY(-1px); box-shadow: 0 14px 30px rgba(34, 158, 217, 0.28); }
-
-        .submit-btn.loading { filter: brightness(1.05); }
-
-        .verification-message { margin-top: 0.85rem; min-height: 1.25rem; color: #f8fafc; font-size: 0.95rem; }
-
-        .telegram-btn {
-            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; padding: 1rem;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.75rem; width: 100%; padding: 1.15rem;
             background: linear-gradient(135deg, #2AABEE, #1E90C8);
-            color: white; text-decoration: none; border-radius: 16px; font-weight: 700; transition: transform 0.2s, box-shadow 0.2s;
+            color: white; text-decoration: none; border-radius: 16px; font-weight: 700; transition: all 0.3s ease;
+            box-shadow: 0 8px 20px rgba(42, 171, 238, 0.25);
         }
-        .telegram-btn:hover { transform: translateY(-1px); box-shadow: 0 10px 25px rgba(34, 158, 217, 0.25); }
+        .telegram-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(42, 171, 238, 0.35); }
+        
         /* Mobile Adjustments */
         @media (max-width: 900px) {
             .mobile-menu-btn { display: block; }
@@ -756,7 +1059,7 @@
             .nav-link { font-size: 1.5rem; font-family: var(--font-display); }
             .countdown-container { display: none; }
             .contents-grid { grid-template-columns: 1fr; }
-            .product-card { padding: 1.5rem; }
+            .product-card { padding: 2.5rem; }
             .price { font-size: 2.5rem; }
         }
     </style>
@@ -766,7 +1069,7 @@
     <div class="ambient-glow"></div>
 
     <header>
-        <div class="logo" onclick="navigate('home')">Prompt & Plate</div>
+        <div class="logo" onclick="navigate('home')">🎁 Snack Blind Box</div>
         
         <nav class="nav-links" id="navLinks">
             <a class="nav-link active" data-target="home">Drop</a>
@@ -790,53 +1093,55 @@
     <main id="app">
         <!-- PAGE 1: HOME (DROP) -->
         <section id="home" class="page active">
-            <div class="home-grid">
-                <div class="hero-content">
-                    <h1>The <span class="highlight-orange">AI Chef's</span><br><span class="highlight">Blind Box.</span></h1>
-                    <p>Skip the usual canteen food. Get pre-portioned fresh ingredients and a unique, AI-generated recipe scroll to craft your own meal at home.</p>
+            <div class="page-hero">
+                <h1 class="hero-title">Choose Your Snack Mystery! 🎉</h1>
+                <p class="hero-subtitle">Pick a blind box and discover delicious surprises. 5 unique themes await!</p>
+            </div>
+
+            <div class="blind-box-grid">
+                <!-- Chinese Theme -->
+                <div class="blind-box-card" data-theme="chinese">
+                    <div class="box-emoji">🔴</div>
+                    <h2 class="box-title">Chinese</h2>
+                    <p class="box-description">Savory treats & crispy snacks</p>
+                    <div class="box-price">15,000 <span class="price-unit">KHR</span></div>
+                    <button class="box-btn" onclick="selectBox('chinese')">Pick This Box</button>
                 </div>
 
-                <div class="product-card">
-                    <div class="card-header">
-                        <div class="card-title">DIY Blind Box</div>
-                        <div class="badge">Edition #01</div>
-                    </div>
-                    
-                    <div class="price">
-                        10,000 <span class="currency">KHR</span>
-                    </div>
+                <!-- Korean Theme -->
+                <div class="blind-box-card" data-theme="korean">
+                    <div class="box-emoji">🌶️</div>
+                    <h2 class="box-title">Korean</h2>
+                    <p class="box-description">Spicy & sweet flavor bombs</p>
+                    <div class="box-price">15,000 <span class="price-unit">KHR</span></div>
+                    <button class="box-btn" onclick="selectBox('korean')">Pick This Box</button>
+                </div>
 
-                    <div class="contents-title">Inside the Box</div>
-                    <div class="contents-grid">
-                        <div class="content-item">
-                            <span class="item-icon">🌾</span>
-                            <span class="item-text">Premium Base Grains & Carbs</span>
-                        </div>
-                        <div class="content-item">
-                            <span class="item-icon">🥩</span>
-                            <span class="item-text">Chef-Prepped Artisanal Proteins</span>
-                        </div>
-                        <div class="content-item">
-                            <span class="item-icon">🥬</span>
-                            <span class="item-text">Farm-Fresh Seasonal Veggies</span>
-                        </div>
-                        <div class="content-item">
-                            <span class="item-icon">📜</span>
-                            <span class="item-text">Secret AI Recipe Scroll</span>
-                        </div>
-                    </div>
+                <!-- Khmer Theme -->
+                <div class="blind-box-card" data-theme="khmer">
+                    <div class="box-emoji">🥘</div>
+                    <h2 class="box-title">Khmer</h2>
+                    <p class="box-description">Local favorites & classics</p>
+                    <div class="box-price">12,000 <span class="price-unit">KHR</span></div>
+                    <button class="box-btn" onclick="selectBox('khmer')">Pick This Box</button>
+                </div>
 
-                    <div class="scarcity-container">
-                        <div class="scarcity-header">
-                            <span class="scarcity-text">Only 8 boxes remaining!</span>
-                            <span class="scarcity-numbers">8 / 20 Remaining</span>
-                        </div>
-                        <div class="progress-bar">
-                            <div class="progress-fill" style="width: 40%;"></div>
-                        </div>
-                    </div>
+                <!-- Nostalgic Theme -->
+                <div class="blind-box-card" data-theme="nostalgic">
+                    <div class="box-emoji">🍬</div>
+                    <h2 class="box-title">Nostalgic</h2>
+                    <p class="box-description">Childhood favorites & gems</p>
+                    <div class="box-price">13,000 <span class="price-unit">KHR</span></div>
+                    <button class="box-btn" onclick="selectBox('nostalgic')">Pick This Box</button>
+                </div>
 
-                    <button class="cta-btn" id="openModalBtn">Secure Your Blind Box</button>
+                <!-- Spicy Theme -->
+                <div class="blind-box-card" data-theme="spicy">
+                    <div class="box-emoji">🔥</div>
+                    <h2 class="box-title">Spicy</h2>
+                    <p class="box-description">Heat lovers unite!</p>
+                    <div class="box-price">14,000 <span class="price-unit">KHR</span></div>
+                    <button class="box-btn" onclick="selectBox('spicy')">Pick This Box</button>
                 </div>
             </div>
         </section>
@@ -845,23 +1150,23 @@
         <section id="how-it-works" class="page">
             <div class="page-header">
                 <h2>How It Works</h2>
-                <p>Prompt & Plate blends limited-batch drops, AI-powered unlocks, and intuitive DIY meal assembly into a premium campus experience.</p>
+                <p>Three phases of snacking joy. Pick your vibe, pay securely, and claim your mystery stash!</p>
             </div>
             <div class="how-grid">
                 <article class="how-step-card">
                     <div class="how-step-number">01</div>
-                    <h3 class="how-step-title">The Drop</h3>
-                    <p class="how-step-copy">Secure your limited batch Blind Box before the countdown hits zero. Every release is a campus-only drop with only a small number of boxes available.</p>
+                    <h3 class="how-step-title">The Selection</h3>
+                    <p class="how-step-copy">Don't just pick a snack; pick a vibe. Choose from our curated themes like Nostalgic or K-Spicy. Each box is a mystery waiting to be discovered.</p>
                 </article>
                 <article class="how-step-card">
                     <div class="how-step-number">02</div>
                     <h3 class="how-step-title">The Unlock</h3>
-                    <p class="how-step-copy">Open your box and scan the hidden QR code to reveal the secret AI-optimized instruction scroll that makes your meal assembly effortless.</p>
+                    <p class="how-step-copy">Secure your box via KHQR. Every payment is a digital "prompt" that reserves your mystery plate. We verify your transaction and confirm your slot instantly.</p>
                 </article>
                 <article class="how-step-card">
                     <div class="how-step-number">03</div>
-                    <h3 class="how-step-title">The Roll</h3>
-                    <p class="how-step-copy">Follow the dynamic steps, assemble your custom meal kit, and enjoy a fresh, chef-inspired dish that feels like a premium food drop.</p>
+                    <h3 class="how-step-title">The Unboxing</h3>
+                    <p class="how-step-copy">Meet us at the NUM Building A Lobby during the drop window to claim your mystery stash. Peak the box, unleash the snacks, enjoy the surprise!</p>
                 </article>
             </div>
         </section>
@@ -869,54 +1174,55 @@
         <!-- PAGE 3: ARCHIVE -->
         <section id="archive" class="page">
             <div class="page-header">
-                <h2>Past Drops</h2>
-                <p>Batch history for the community is coming soon once this limited release completes.</p>
+                <h2>History of Flavors</h2>
+                <p>Past drops, future vibes. Watch our flavor journey unfold—every batch tells a story!</p>
             </div>
             
             <div class="archive-empty">
-                <div class="empty-icon">🗄️</div>
-                <h3>Batch #001 is currently active.</h3>
-                <p>Once completed, past drops and student-created recipe scrolls will be archived here for the community.</p>
+                <div class="empty-icon">🎁</div>
+                <h3>Batch #001: The Nostalgic 90s</h3>
+                <p>A total sell-out! Retro snacks that took students on a trip down memory lane. From Japanese hi-chew to Thai potato chips, this batch proved Deva knows how to bring the nostalgia.
+                <br><br><strong>Status:</strong> Completed ✓ | <strong>Units Sold:</strong> 20/20 | <strong>Vibe:</strong> ⭐⭐⭐⭐⭐</p>
             </div>
         </section>
 
         <!-- PAGE 4: ABOUT US -->
         <section id="about" class="page">
             <div class="page-header">
-                <h2>About Us</h2>
+                <h2>About Deva</h2>
+                <p>Social Snacking Meets Fintech. We're a student team blending innovation with fun.</p>
             </div>
             <div class="about-container">
                 <div class="about-image">
-                    [ Visionary Campus Dining Experience ]
+                    🎪 Deva: Blind Boxes for the Modern Campus
                 </div>
                 <div class="about-text">
-                    <p class="about-lead">Prompt & Plate is a student-led fintech product built to modernize campus dining by combining AI-driven curation, limited-batch product drops, and immersive DIY meal experiences. Our mission is to turn everyday food into a curated, digital-first campus lifestyle offering.</p>
+                    <p class="about-lead">We are "Deva," a student team at NUM's Faculty of Digital Economy. We believe campus snacking shouldn't be boring. By blending Fintech (KHQR) with the fun of Blind Boxes, we're creating a "Social Snacking" experience that turns mystery into community.</p>
 
                     <div class="mission-box">
-                        <h3>Our Mission</h3>
-                        <p>To revolutionize campus dining by blending algorithmic curation with interactive culinary experiences, proving that premium, limited-batch food drops can be both accessible and highly engaging for modern students.</p>
+                        <h3>The Mission</h3>
+                        <p>To prove that limited-edition snack drops powered by secure digital payments can make campus life more exciting, more fun, and more connected. We're not just selling snacks—we're building a vibe.</p>
                     </div>
 
-                    <div class="credits-box credits-grid">
-                        <div>
-                            <span class="credits-label">Institution:</span>
-                            <span class="credits-value">National University of Management (NUM)</span>
-                        </div>
-                        <div>
-                            <span class="credits-label">Faculty:</span>
-                            <span class="credits-value">Faculty of Digital Economy</span>
-                        </div>
-                        <div>
-                            <span class="credits-label">Course:</span>
-                            <span class="credits-value">Introduction to Financial Technology</span>
-                        </div>
-                        <div>
-                            <span class="credits-label">Supervising Professor:</span>
-                            <span class="credits-value">Dr. Cheav Kirirom</span>
-                        </div>
-                        <div>
-                            <span class="credits-label">Project Team:</span>
-                            <span class="credits-value">Kimheng Houn, Yada Navuth, Molika Chhorn</span>
+                    <div class="credits-box">
+                        <h4>The Deva Team</h4>
+                        <div class="credits-row">
+                            <div>
+                                <span class="credits-label">Institution:</span>
+                                <span class="credits-value">National University of Management (NUM)</span>
+                            </div>
+                            <div>
+                                <span class="credits-label">Faculty:</span>
+                                <span class="credits-value">Faculty of Digital Economy</span>
+                            </div>
+                            <div>
+                                <span class="credits-label">Course:</span>
+                                <span class="credits-value">Introduction to Financial Technology</span>
+                            </div>
+                            <div>
+                                <span class="credits-label">Supervising Professor:</span>
+                                <span class="credits-value">Dr. Cheav Kirirom</span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -927,24 +1233,24 @@
         <section id="faq" class="page">
             <div class="page-header">
                 <h2>FAQ</h2>
-                <p>Frequently asked questions about product flow, pickup, and compliance.</p>
+                <p>Everything you need to know about mystery snacks, pickup, and the Deva experience.</p>
             </div>
             <div class="faq-list">
                 <details class="faq-details">
-                    <summary class="faq-summary">What if I miss the pickup window?</summary>
-                    <div class="faq-content">For this prototype, all orders must be collected within the designated campus pickup window to maintain food safety and inventory integrity. Items not collected on time are forfeited without a refund.</div>
+                    <summary class="faq-summary">What's inside?</summary>
+                    <div class="faq-content">It's a mystery! But we guarantee at least 5 premium snacks per box. Each theme features carefully curated treats that match the vibe—whether it's Nostalgic, K-Spicy, or Chinese flavors. No two boxes are exactly the same!</div>
                 </details>
                 <details class="faq-details">
-                    <summary class="faq-summary">Do I need prior rolling or cooking experience?</summary>
-                    <div class="faq-content">No prior experience is required. The AI-generated recipe scroll is designed to guide beginners through every step with clear, dorm-friendly instructions.</div>
+                    <summary class="faq-summary">Is it spicy?</summary>
+                    <div class="faq-content">Only if you choose the "Spicy Theme"! We label all allergens (peanuts, dairy) clearly on the box lid so you know exactly what to expect. Other themes are mild to moderate in flavor intensity.</div>
                 </details>
                 <details class="faq-details">
-                    <summary class="faq-summary">How do I verify my payment?</summary>
-                    <div class="faq-content">Complete the KHQR payment displayed in the checkout popup, then submit your transaction reference via the in-modal form. Our team will use that information to verify your slot.</div>
+                    <summary class="faq-summary">Where do I pick up?</summary>
+                    <div class="faq-content">All drops happen at the National University of Management (Phnom Penh). Specifically, the NUM Building A Lobby during the designated drop window. We'll confirm the exact time when you place your order.</div>
                 </details>
                 <details class="faq-details">
-                    <summary class="faq-summary">Is this project legally compliant with Cambodian e-commerce laws?</summary>
-                    <div class="faq-content">Yes. This prototype follows guidance from the 2019 Law on E-commerce and Cambodian consumer protection regulations related to digital payments, product transparency, and transaction disclosure.</div>
+                    <summary class="faq-summary">What if I miss pickup?</summary>
+                    <div class="faq-content">All boxes must be collected within 24 hours of order confirmation. After that, we can't guarantee freshness. We recommend setting a reminder and planning ahead to claim your snacks!</div>
                 </details>
             </div>
         </section>
@@ -953,30 +1259,44 @@
         <section id="terms" class="page">
             <div class="page-header">
                 <h2>Terms & Policy</h2>
-                <p>The fine print. Please read before securing your drop.</p>
+                <p>The fine print. Read before securing your mystery box!</p>
             </div>
             <div class="terms-container">
                 <div class="terms-block">
-                    <h3>Terms & Conditions</h3>
+                    <h3>The Mystery Clause</h3>
+                    <p>By purchasing a Snack Blind Box from Deva, you agree to embrace the "Surprise Factor." This means:</p>
+                    <h4>🎁 What You're Getting Into</h4>
+                    <p>You're buying a mystery box of snacks curated by our team. The exact items inside are not specified beforehand. That's the whole point! No refunds if you don't like a specific snack inside—that's part of the game and the fun of the blind box experience.</p>
                     
-                    <h4>1. The "Blind Box" Drop Model</h4>
-                    <p>This is a limited-run DIY food experiment. Each batch contains exactly 20 boxes. Orders are locked in on a first-paid, first-served basis.</p>
-                    
-                    <h4>2. Payment & Verification</h4>
-                    <p>All payments must be made via KHQR to the specified account. Your order is not confirmed until you send the payment screenshot to our official Telegram channel. Unverified orders will be canceled after 2 hours to free up the slot for other students.</p>
-                    
-                    <h4>3. The DIY Liability Disclaimer</h4>
-                    <p>We provide the pre-portioned, fresh ingredients and the AI-optimized instruction guide. You are the chef! We are not responsible for the structural integrity, aesthetic outcome, or rolling skill of your final kimbap. Enjoy the process! Contains seaweed, sesame, egg, and fresh vegetables. Consume immediately after preparation.</p>
+                    <h4>✨ Quality Guarantee</h4>
+                    <p>We guarantee all snacks are fresh, premium, and match the theme you selected. Items may have common allergens (nuts, dairy, sesame). All allergen information will be listed on the box lid.</p>
                 </div>
 
                 <div class="terms-block">
-                    <h3>Refund Policy</h3>
+                    <h3>Payment Verification</h3>
                     
-                    <h4>Cancellation Window</h4>
-                    <p>Full refunds are available if requested at least 24 hours before the scheduled pickup time. After this window, ingredients have already been purchased and prepped.</p>
+                    <h4>How Orders Get Confirmed</h4>
+                    <p>Orders are only confirmed once the KHQR transaction ID is verified. Here's the flow:</p>
+                    <p>1. You select a snack theme and complete KHQR payment<br>
+                    2. You submit your transaction ID and pick-up location in the checkout form<br>
+                    3. Our Deva team verifies the payment (usually within 1 hour)<br>
+                    4. You receive confirmation and can pick up at the scheduled time</p>
+                    
+                    <h4>If Payment Isn't Verified</h4>
+                    <p>If we cannot verify your KHQR transaction within 2 hours, your order slot will open up for other students, and your money will be refunded to your original payment source.</p>
+                </div>
+
+                <div class="terms-block">
+                    <h3>Pickup & Refund Policy</h3>
+                    
+                    <h4>The Pickup Window</h4>
+                    <p>All boxes must be claimed within 24 hours of order confirmation at your selected pick-up location (e.g., NUM Building A Lobby). After this window, we cannot guarantee freshness, and your box may be reassigned.</p>
+                    
+                    <h4>Full Refunds Available</h4>
+                    <p>Full refunds are available if you cancel at least 12 hours before your scheduled pickup time. After that, the snacks have been purchased and prepared.</p>
                     
                     <h4>The "Fail-Safe" Clause</h4>
-                    <p>If we do not hit our minimum order threshold of 10 boxes, the batch will be canceled, and 100% of your money will be sent back to your Bakong ID.</p>
+                    <p>If Deva does not hit the minimum order threshold of 10 boxes per batch, the entire batch will be canceled, and 100% of all payments will be refunded to your original Bakong account.</p>
                 </div>
             </div>
         </section>
@@ -1018,8 +1338,8 @@
     <div class="modal-overlay" id="paymentModal">
         <div class="modal-content">
             <button class="close-btn" id="closeModalBtn">&times;</button>
-            <h2 class="modal-title">Complete Drop</h2>
-            <p class="modal-desc">Scan to pay 10,000 KHR, then send your screenshot to our Telegram to confirm your box.</p>
+            <h2 class="modal-title">Checkout</h2>
+            <p class="modal-desc" id="modal-desc">Scan to pay via KHQR</p>
             
             <div class="qr-placeholder">
                 <div class="qr-icon">
@@ -1031,32 +1351,43 @@
 
             <div class="modal-form">
                 <div class="form-field">
+                    <label for="selectedTheme">Selected Theme</label>
+                    <input type="text" id="selectedTheme" placeholder="Theme" disabled autocomplete="off">
+                </div>
+
+                <div class="form-field">
+                    <label for="pickupLocation">Pick-up Location</label>
+                    <select id="pickupLocation" required>
+                        <option value="">Select a location...</option>
+                        <option value="NUM Building A Lobby">NUM Building A Lobby</option>
+                        <option value="NUM Building B Main Gate">NUM Building B Main Gate</option>
+                        <option value="NUM Cafeteria">NUM Cafeteria</option>
+                        <option value="NUM Dormitory 1">NUM Dormitory 1</option>
+                    </select>
+                </div>
+
+                <div class="form-field">
                     <label for="paymentReferenceInput">Telegram username or transaction ID</label>
                     <input type="text" id="paymentReferenceInput" placeholder="e.g. @studentname or 123456789" autocomplete="off">
                 </div>
 
                 <div class="consent-row">
                     <input type="checkbox" id="termsCheckbox">
-                    <label for="termsCheckbox">I agree to the Terms of Service and acknowledge the DIY Liability Guidelines.</label>
+                    <label for="termsCheckbox">I agree to the Terms of Service and acknowledge the pickup location.</label>
                 </div>
 
-                <button class="submit-btn" id="confirmOrderBtn" disabled>I've Sent the Screenshot</button>
+                <button class="submit-btn" id="confirmOrderBtn" disabled>Confirm Order</button>
                 <div class="verification-message" id="verificationMessage" aria-live="polite"></div>
             </div>
 
             <div class="modal-terms">
                 <div class="modal-terms-title">Payment Instructions</div>
-                <p>Pay exactly <strong>10,000 KHR</strong> via KHQR, then send your screenshot to <strong>@PromptAndPlate</strong> on Telegram for confirmation.</p>
+                <p>Pay via KHQR, select your pick-up location, then submit this form for confirmation.</p>
                 <div class="modal-terms-scroll">
-                    <p><strong>Terms & Conditions</strong><br>Orders are confirmed only after your payment screenshot is received. Unverified payments will be released after 2 hours.</p>
-                    <p><strong>Refund Policy</strong><br>Full refunds are available 24 hours before pickup. If the minimum 10-box threshold is not met, the batch is canceled and you receive a full refund.</p>
+                    <p><strong>Pickup Window</strong><br>All items must be collected within 24 hours of order confirmation at your selected location.</p>
+                    <p><strong>Refund Policy</strong><br>Full refunds available 12 hours before pickup.</p>
                 </div>
             </div>
-
-            <a href="#" class="telegram-btn" onclick="alert('Redirecting to Telegram: @PromptAndPlate'); return false;">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
-                Send Screenshot
-            </a>
         </div>
     </div>
 
@@ -1088,6 +1419,21 @@
             if(navLinks.classList.contains('open')) {
                 toggleMobileMenu();
             }
+        }
+
+        // Select Blind Box Theme
+        function selectBox(theme) {
+            const themeNames = {
+                'chinese': 'Chinese - 15,000 KHR',
+                'korean': 'Korean - 15,000 KHR',
+                'khmer': 'Khmer - 12,000 KHR',
+                'nostalgic': 'Nostalgic - 13,000 KHR',
+                'spicy': 'Spicy - 14,000 KHR'
+            };
+            
+            document.getElementById('selectedTheme').value = themeNames[theme] || theme;
+            document.getElementById('paymentModal').classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
         // Attach click events to nav links
@@ -1173,9 +1519,10 @@
         const termsCheckbox = document.getElementById('termsCheckbox');
         const paymentReferenceInput = document.getElementById('paymentReferenceInput');
         const verificationMessage = document.getElementById('verificationMessage');
+        const pickupLocation = document.getElementById('pickupLocation');
 
         function updateConfirmButtonState() {
-            confirmBtn.disabled = !termsCheckbox.checked;
+            confirmBtn.disabled = !(termsCheckbox.checked && pickupLocation.value);
         }
 
         function openModal() {
@@ -1204,7 +1551,7 @@
             confirmBtn.classList.add('loading');
             confirmBtn.textContent = 'Verifying payment...';
             verificationMessage.textContent = 'Verifying payment details...';
-            verificationMessage.style.color = '#f8fafc';
+            verificationMessage.style.color = '#1a1a1a';
 
             setTimeout(() => {
                 confirmBtn.textContent = 'Confirmed';
@@ -1214,10 +1561,11 @@
             }, 1800);
         }
 
-        openBtn.addEventListener('click', openModal);
+        if (openBtn) openBtn.addEventListener('click', openModal);
         closeBtn.addEventListener('click', closeModal);
         confirmBtn.addEventListener('click', simulatePaymentVerification);
         termsCheckbox.addEventListener('change', updateConfirmButtonState);
+        pickupLocation.addEventListener('change', updateConfirmButtonState);
 
         modal.addEventListener('click', (e) => {
             if (e.target === modal) closeModal();
